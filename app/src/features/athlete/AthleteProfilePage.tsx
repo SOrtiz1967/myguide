@@ -57,22 +57,10 @@ export function AthleteProfilePage() {
         </Link>
       </section>
 
-      {/* Se vuelven a montar al cambiar lo guardado, así cada formulario muestra lo confirmado. */}
-      <GoalsForm
-        key={`goals-${goals?.created_at ?? 'none'}`}
-        current={goals}
-        history={data.goals}
-      />
-      <AvailabilityForm
-        key={`availability-${availability?.created_at ?? 'none'}`}
-        current={availability}
-        history={data.availability}
-      />
-      <PreferencesForm
-        key={`prefs-${data.preferences ? JSON.stringify(data.preferences) : 'none'}-${data.items.length}`}
-        preferences={data.preferences}
-        items={data.items}
-      />
+      {/* Sin `key` ligada a lo guardado: remontar el formulario borraba la confirmación de guardado. */}
+      <GoalsForm current={goals} history={data.goals} />
+      <AvailabilityForm current={availability} history={data.availability} />
+      <PreferencesForm preferences={data.preferences} items={data.items} />
     </div>
   )
 }
