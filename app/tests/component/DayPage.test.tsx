@@ -10,6 +10,9 @@ import { fetchDayEntries, fetchDayStatus, type MealEntry } from '../../src/featu
 import { DayPage } from '../../src/features/meals/DayPage'
 import { fetchProfile, type Profile } from '../../src/features/profile/api'
 
+// El objetivo de macros viene de la cuenta (spec 027); estas pruebas no lo necesitan.
+vi.mock('../../src/features/goals/useMacroGoal', () => ({ useMacroGoal: () => null }))
+
 vi.mock('../../src/features/meals/api', () => ({
   fetchDayEntries: vi.fn(),
   fetchDayStatus: vi.fn(),

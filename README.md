@@ -35,7 +35,8 @@ Desarrollada con **Spec-Driven Development** (Spec Kit). Los principios del proy
 | 025 Perfil de atleta                        | Implementada en la rama `025-perfil-de-atleta` (`/perfil/atleta`); pgTAP, Vitest y sus 4 e2e pasan; falta correr la suite e2e completa                                                                                  |
 | 029 RIR/RPE y esfuerzo por serie            | Implementada en la rama `029-rir-rpe-esfuerzo`: esfuerzo (RPE interno, RIR o RPE a elección) y nota por serie, en historial y gráfico; pgTAP, Vitest y e2e de entrenamiento pasan                                       |
 | 026 Macros por comida                       | Implementada en la rama `026-macros-por-comida`: fibra y sodio solo con dato, estimación de la IA conservada y ajustable sin volver a la IA, progreso de macros listo para la 027; pgTAP, Vitest y e2e de comidas pasan |
-| 027 y 030 a 038                             | Con spec, plan y tareas en sus ramas; sin implementar                                                                                                                                                                   |
+| 027 Necesidades de macros                   | Implementada en la rama `027-necesidades-de-macros`: rangos de proteína, grasas e hidratos con método y datos usados, guardados con historial, y revisión con datos reales; pgTAP, Vitest y e2e de plan pasan           |
+| 030 a 038                                   | Con spec, plan y tareas en sus ramas; sin implementar                                                                                                                                                                   |
 
 ## Stack
 

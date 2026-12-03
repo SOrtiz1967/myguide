@@ -275,6 +275,81 @@ export const es = {
       same: 'Es igual a tu mantenimiento.',
     },
     protein: (min: number, max: number) => `Proteína sugerida: ${min} a ${max} g al día.`,
+    macros: {
+      title: 'Macros diarios sugeridos',
+      intro:
+        'Rangos orientativos para repartir tu objetivo calórico. No son metas exactas: sirven de referencia y no hay fallos por quedar fuera.',
+      protein: (min: number, max: number) => `Proteína: ${min} a ${max} g`,
+      fat: (min: number, max: number) => `Grasas: ${min} a ${max} g`,
+      carbs: (min: number, max: number) => `Carbohidratos: ${min} a ${max} g`,
+      perKg: (min: string, max: string) => `(${min} a ${max} g por kilo)`,
+      extended: (grams: number) =>
+        `Si estás en déficit y entrenas, algunas personas llegan hasta ${grams} g (2,4 g por kilo). Es una opción, no una recomendación.`,
+      energyBasis: (kcal: number) =>
+        `Repartidos sobre ${kcal.toLocaleString('es-ES', { useGrouping: 'always' })} kcal por día.`,
+      sources:
+        'Proteína: rango de 1,4 a 2,0 g por kilo con respaldo de revisiones, y hasta 2,2 g por kilo como tope habitual. Grasas: 0,6 a 1,0 g por kilo, entre el 20 % y el 35 % de la energía. Carbohidratos: el resto de la energía.',
+      renal:
+        'Si tienes una enfermedad renal, consulta con un profesional de la salud antes de ajustar la proteína.',
+      notes: {
+        energyPriority:
+          'Con este objetivo de energía los rangos de proteína y grasas no dejan lugar para carbohidratos: se prioriza la energía. Conviene revisarlo con un profesional.',
+        lowBmi:
+          'Con tu peso y altura no proponemos un déficit; los rangos parten de tu mantenimiento.',
+        floor: 'Para cuidar tu energía no proponemos menos que el piso de seguridad.',
+        older:
+          'A partir de los 65 años conviene no bajar de 1,0 a 1,2 g de proteína por kilo; consúltalo con un profesional.',
+      } as Record<string, string>,
+      adultsOnly: 'Los macros sugeridos son solo para personas de 18 años o más.',
+      method: {
+        summary: 'De dónde salen estos rangos',
+        inputs: (weight: string, goal: string, date: string) =>
+          `Datos usados: peso ${weight} kg, objetivo ${goal}, fecha ${date}.`,
+      },
+      confirm: 'Usar estos rangos',
+      saving: 'Guardando…',
+      saved: 'Rangos guardados. Rigen desde hoy.',
+      notSaved: 'No se guardó.',
+      remove: 'Quitar mis rangos',
+      removed: 'Rangos quitados. Tu objetivo calórico no cambia.',
+      current: 'Tus rangos actuales',
+      none: 'Todavía no definiste rangos de macros.',
+      errors: {
+        generic: 'No pudimos guardar los rangos.',
+        out_of_range: 'Alguno de los valores está fuera de lo permitido.',
+        range_inverted: 'El mínimo no puede superar al máximo.',
+        incomplete: 'Completa todos los rangos.',
+        request_required: 'No pudimos guardar los rangos.',
+        invalid_value: 'No pudimos guardar los rangos.',
+      } as Record<string, string>,
+      review: {
+        title: 'Revisar con tus datos',
+        intro:
+          'Compara la tendencia de tu peso con lo esperado para tu objetivo. Usa promedios de 7 días, no pesajes sueltos.',
+        loading: 'Revisando…',
+        loadError: 'No pudimos cargar tus datos para la revisión.',
+        insufficient: 'Sin información suficiente para revisar todavía.',
+        needs: {
+          weeks: 'Hacen falta unas 6 semanas de registros de peso.',
+          weighIns: 'Hacen falta al menos 8 pesajes en ese período.',
+          foodDays: 'Hace falta comida registrada en al menos el 70 % de los días.',
+          edges: 'Hacen falta pesajes al inicio y al final del período.',
+        } as Record<string, string>,
+        coherent: 'Tu peso se movió de acuerdo con lo esperado para tu objetivo.',
+        suggestReview:
+          'Tu peso se movió distinto de lo esperado para tu objetivo. Puedes revisar la propuesta con tus datos actuales.',
+        evidence: (weeks: string, weighIns: number, foodDays: number, windowDays: number) =>
+          `Período: ${weeks} semanas · ${weighIns} pesajes · comida registrada en ${foodDays} de ${windowDays} días.`,
+        trend: (start: string, end: string, weekly: string) =>
+          `Promedio de 7 días: de ${start} kg a ${end} kg (${weekly} % por semana).`,
+        expected: (min: string, max: string) =>
+          `Esperado para tu objetivo: entre ${min} % y ${max} % por semana.`,
+        stableNote:
+          '«Peso estable» significa que el promedio de 7 días varía menos de ±0,5 %. Es un criterio de la app, no un umbral de un estudio.',
+        open: 'Abrir la propuesta con mis datos actuales',
+        nothingChanges: 'Nada cambia hasta que confirmes una propuesta.',
+      },
+    },
     accuracy:
       'Es una estimación aproximada: puede variar entre personas y con el tiempo. Revísala con tus registros; no se ajusta sola.',
     basis: {

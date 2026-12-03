@@ -1,5 +1,7 @@
-// Spec 026 (FR-004): el objetivo de macros viene de la spec 027, no del código. Hasta que exista, no hay objetivo y
-// la pantalla muestra solo lo consumido.
+import { useQuery } from '@tanstack/react-query'
+import { useToday } from '../meals/useToday'
+import { fetchMacroGoalHistory } from './api'
+import { macroGoalOn, type MacroGoalChange } from './macroGoal'
 
 export type MacroKey = 'protein_g' | 'carbs_g' | 'fat_g'
 
@@ -11,7 +13,16 @@ export interface MacroTarget {
 
 export type MacroGoal = Partial<Record<MacroKey, MacroTarget>>
 
-/** El objetivo de macros vigente de la persona, o `null` si no definió ninguno. */
-export function useMacroGoal(): MacroGoal | null {
-  return null
+export const macroGoalKey = ['goals', 'macros'] as const
+
+/** El historial de objetivos de macros de la cuenta, del más nuevo al más viejo. */
+export function useMacroGoalHistory() {
+  return useQuery({ queryKey: macroGoalKey, queryFn: fetchMacroGoalHistory, staleTime: 30_000 })
+}
+
+/** El objetivo de macros que regía en `day` (hoy por defecto), o `null` si no definió ninguno (spec 027). */
+export function useMacroGoal(day?: string): MacroGoal | null {
+  const today = useToday()
+  const history = useMacroGoalHistory().data as MacroGoalChange[] | undefined
+  return history ? macroGoalOn(history, day ?? today) : null
 }
