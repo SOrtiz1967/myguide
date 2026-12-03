@@ -24,6 +24,9 @@ vi.mock('../../src/features/exercises/useExercise', () => ({
 
 const mockedProgress = vi.mocked(fetchExerciseProgress)
 const mockedDates = vi.mocked(fetchCompletedDates)
+// La escala de esfuerzo viene de la cuenta (spec 029); estas pruebas no la necesitan.
+vi.mock('../../src/features/training/useEffortScale', () => ({ useEffortScale: () => 'rir' }))
+
 const p = es.trainingProgress
 const a = es.trainingActivity
 
