@@ -228,3 +228,9 @@ Nacen de la primera prueba de uso del autor (2026-10-28). Las notas originales y
 ### 014, 015 y 016 — Primer ingreso, cálculo calórico y rediseño con semana
 
 Implementadas y verificadas localmente. La 014 pide al entrar por primera vez sexo, nacimiento, altura, peso, actividad, días de entrenamiento, experiencia y objetivo (ganar músculo, perder grasa o recomposición) y no deja usar la app hasta completarlo. La 015 calcula el objetivo calórico con Mifflin-St Jeor más el gasto de los entrenos, con pisos y tope; se propone y la persona confirma (`/plan`). La 016 cambia el diseño a negro y azul con menú lateral (escritorio) y barra inferior (celular), y el inicio muestra la semana con el estado de cada día (rango de ±10 % del objetivo y entrenamiento) y el panel del día elegido, más el recordatorio de peso como preferencia. Pendiente: fotos de progreso (spec 019) y evolución del peso con promedio móvil (spec 020). El recordatorio de peso como casilla sin notificación lo reemplaza la spec 021. Los números del cálculo son convenciones; ver `research_notes/`.
+
+## Ola 5: acompañamiento adaptativo (025 a 038)
+
+Origen: [`MyGuide_nuevas_specs.md`](../MyGuide_nuevas_specs.md). Umbrales revisados en `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas-specs`). Orden de implementación: A (025, 026, 027, 029), B (030 a 035; la 035 depende de la 033), C (028, 036, 037), D (038). Cada spec se integra a `main` antes de empezar la siguiente.
+
+- **025 Perfil de atleta:** implementada (`specs/025-perfil-de-atleta/`); falta la corrida de la suite e2e completa.

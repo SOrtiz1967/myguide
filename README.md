@@ -32,6 +32,8 @@ Desarrollada con **Spec-Driven Development** (Spec Kit). Los principios del proy
 | 022 Suplementación                          | Implementada: lista propia, marcas «Tomado» / «Sin registro» en el inicio; e2e completos pasan (292 de 292, 2026-11-06)                                                                                     |
 | 023 Ampliación del catálogo de alimentos    | Investigación de fuentes hecha: ninguna fuente nueva con licencia clara; falta terminar las cargas (issues 02, 04, 05) y pedir permiso a ARGENFOODS (issue 09)                                              |
 | 024 Notificaciones push                     | Feature futuro; depende de la 021                                                                                                                                                                           |
+| 025 Perfil de atleta                        | Implementada en la rama `025-perfil-de-atleta` (`/perfil/atleta`); pgTAP, Vitest y sus 4 e2e pasan; falta correr la suite e2e completa                                                                      |
+| 026 a 038                                   | Con spec, plan y tareas en sus ramas; sin implementar                                                                                                                                                       |
 
 ## Stack
 
