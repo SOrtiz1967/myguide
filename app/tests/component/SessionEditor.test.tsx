@@ -9,6 +9,9 @@ import { editorReducer, emptyDraft } from '../../src/features/training/sessionEd
 import { buildSessionPayload, type SessionDraft } from '../../src/features/training/schema'
 import type { EditorIndicator } from '../../src/features/training/useSessionEditor'
 
+// La escala de esfuerzo viene de la cuenta (spec 029); estas pruebas no la necesitan.
+vi.mock('../../src/features/training/useEffortScale', () => ({ useEffortScale: () => 'rir' }))
+
 const t = es.training
 const e = t.editor
 
