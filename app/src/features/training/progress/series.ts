@@ -1,5 +1,6 @@
 // Spec 012 (FR-005, FR-007, FR-010 a FR-012, FR-015): de las series crudas a los puntos del gráfico y a la comparación.
 import { computeMeasure, type MeasureKey, type SetData } from './measures'
+import { effortRange } from '../effortScale'
 import { inRange, type DateRange } from './periods'
 
 /** Una fila de `exercise_progress`: un ejercicio dentro de una sesión realizada. */
@@ -19,6 +20,8 @@ export interface ProgressPoint {
   value: number
   /** Esfuerzo percibido (1 a 10) o `null` si no se indicó. */
   effort: number | null
+  /** Esfuerzo por serie (RPE) mínimo y máximo de la sesión; `null` si ninguna serie lo tiene (spec 029). */
+  setEffort: { min: number; max: number } | null
   usedSets: number
   excludedSets: number
   name: string
@@ -72,6 +75,7 @@ export function buildProgressSeries(
       date: row.session_date,
       value: result.value,
       effort: row.effort,
+      setEffort: effortRange(row.sets),
       usedSets: result.used,
       excludedSets: result.excluded,
       name: row.exercise_name,
