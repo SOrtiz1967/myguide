@@ -46,7 +46,7 @@ function Day({ date, today }: { date: string; today: string }) {
   const status = useDayStatus().data
   const closing = status?.closing && status.proposed_date === date ? status : null
   const photos = usePhotos(date).data
-  const macroGoal = useMacroGoal()
+  const macroGoal = useMacroGoal(date)
   const previous = addDays(date, -1)
   const next = addDays(date, 1)
   const canGoNext = isDateInRange(next, today)
