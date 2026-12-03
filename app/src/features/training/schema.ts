@@ -10,11 +10,13 @@ import {
   MAX_REPS,
   MAX_ROUTINE_NAME,
   MAX_SESSION_NOTE,
+  MAX_SET_NOTE,
   MAX_SETS,
   MAX_WEIGHT_KG,
   MIN_EFFORT,
 } from './limits'
 import type { Routine } from './api'
+import { parseEffortInput } from './effortScale'
 import {
   durationInput,
   formatTargets,
@@ -44,6 +46,9 @@ export interface SetInput {
   /** «mm:ss», «h:mm:ss» o segundos. */
   duration: string
   distance_km: string
+  /** Esfuerzo de la serie en RPE: '' (sin dato), '8' o '8.5' (spec 029). */
+  effort: string
+  note: string
 }
 
 export const emptySetInput = (): SetInput => ({
@@ -51,7 +56,12 @@ export const emptySetInput = (): SetInput => ({
   weight_kg: '',
   duration: '',
   distance_km: '',
+  effort: '',
+  note: '',
 })
+
+/** Un error de una serie: de uno de sus valores, de su esfuerzo o de su nota. */
+export type SetErrorKey = SetField | 'effort_rpe' | 'note'
 
 export interface ParsedSet {
   values: {
@@ -60,7 +70,10 @@ export interface ParsedSet {
     duration_s: number | null
     distance_km: number | null
   }
-  errors: Partial<Record<SetField, string>>
+  /** Esfuerzo (RPE) y nota de la serie; `null` si no se indicaron. */
+  effort_rpe: number | null
+  note: string | null
+  errors: Partial<Record<SetErrorKey, string>>
   /** Ningún valor del tipo de medición está escrito: la serie no se guarda y no es un error. */
   empty: boolean
 }
@@ -74,6 +87,15 @@ export function parseSet(type: MeasurementType, input: SetInput): ParsedSet {
     distance_km: null,
   }
   const errors: ParsedSet['errors'] = {}
+  let effort_rpe: number | null = null
+  let note: string | null = null
+
+  const effort = parseEffortInput(input.effort)
+  if (effort !== null && Number.isNaN(effort)) errors.effort_rpe = v.effort
+  else effort_rpe = effort
+  const noteText = input.note.trim()
+  if (noteText.length > MAX_SET_NOTE) errors.note = v.setNote
+  else if (noteText !== '') note = noteText
 
   for (const field of setFields(type)) {
     if (field === 'reps') {
@@ -104,7 +126,7 @@ export function parseSet(type: MeasurementType, input: SetInput): ParsedSet {
 
   const empty =
     Object.keys(errors).length === 0 && setFields(type).every((field) => values[field] === null)
-  return { values, errors, empty }
+  return { values, effort_rpe, note, errors, empty }
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -285,7 +307,7 @@ export interface SessionDraft {
 }
 
 /** Una serie del payload: solo los valores presentes. */
-export type PayloadSet = Partial<Record<Exclude<SetField, never>, number>>
+export type PayloadSet = Partial<Record<SetField, number>> & { effort_rpe?: number; note?: string }
 
 export interface SessionPayloadExercise {
   id: string
@@ -308,7 +330,7 @@ export interface SessionExerciseErrors {
   note?: string
   setsError?: string
   /** Un arreglo alineado con las series escritas (vacío = sin error en esa serie). */
-  sets: Array<Partial<Record<SetField, string>>>
+  sets: Array<Partial<Record<SetErrorKey, string>>>
 }
 
 export interface SessionErrors {
@@ -376,6 +398,8 @@ export function buildSessionPayload(draft: SessionDraft): BuildResult {
         const value = parsed.values[field as keyof ParsedSet['values']]
         if (value !== null) set[field] = value
       }
+      if (parsed.effort_rpe !== null) set.effort_rpe = parsed.effort_rpe
+      if (parsed.note !== null) set.note = parsed.note
       sets.push(set)
     }
     if (sets.length > MAX_SETS) {

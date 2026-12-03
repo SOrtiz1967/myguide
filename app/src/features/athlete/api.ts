@@ -65,6 +65,16 @@ function athleteErrorMessage(error: unknown): string | null {
   return null
 }
 
+/** La escala de esfuerzo preferida (spec 029); RIR mientras la persona no haya elegido otra. */
+export async function fetchEffortScale(): Promise<EffortScale> {
+  const { data, error } = await supabase
+    .from('athlete_preferences')
+    .select('effort_scale')
+    .maybeSingle()
+  if (error) throw error
+  return data?.effort_scale === 'rpe' ? 'rpe' : 'rir'
+}
+
 /** Todo el perfil de atleta de la persona; el historial viene de más nuevo a más viejo. */
 export async function fetchAthlete(): Promise<AthleteData> {
   const [goals, availability, preferences, items] = await Promise.all([

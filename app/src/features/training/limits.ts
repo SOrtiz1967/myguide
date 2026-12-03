@@ -13,5 +13,7 @@ export const MAX_DURATION_S = 86400
 export const MAX_DISTANCE_KM = 999.9
 export const MAX_SESSION_NOTE = 1000
 export const MAX_EXERCISE_NOTE = 500
+/** Largo máximo de la nota de una serie (spec 029). */
+export const MAX_SET_NOTE = 200
 export const MIN_EFFORT = 1
 export const MAX_EFFORT = 10
