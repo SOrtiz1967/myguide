@@ -30,6 +30,9 @@ export function SessionExerciseCard({
   children,
 }: SessionExerciseCardProps) {
   const { id, exercise_name: name } = exercise
+  // El esfuerzo de la última serie que lo tiene: para repetirlo con un toque en las siguientes.
+  const lastEffortOf = (upTo: number) =>
+    [...exercise.sets.slice(0, upTo)].reverse().find((set) => set.effort !== '')?.effort ?? ''
   return (
     <article aria-label={name} className="flex flex-col gap-4 card-inset p-4">
       <header className="flex items-start justify-between gap-3">
@@ -83,6 +86,7 @@ export function SessionExerciseCard({
                 count={exercise.sets.length}
                 input={input}
                 errors={errors?.sets[setIndex]}
+                lastEffort={lastEffortOf(setIndex)}
                 dispatch={dispatch}
               />
             ))}
