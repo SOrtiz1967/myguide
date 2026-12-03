@@ -1647,6 +1647,74 @@ export const es = {
       setNote: 'La nota de la serie admite hasta 200 caracteres.',
     },
     // Esfuerzo y nota por serie (spec 029).
+    // Sugerencia de progresión por ejercicio (spec 030).
+    progression: {
+      title: 'Sugerencia para este ejercicio',
+      intro:
+        'Es una sugerencia calculada con tus últimas sesiones. Puedes seguirla, cambiarla o ignorarla.',
+      insufficient:
+        'Sin información suficiente: hacen falta al menos 2 sesiones de este ejercicio en las últimas 8 semanas.',
+      off: 'Las sugerencias están desactivadas para este ejercicio.',
+      raise: (weight: string, reps: number) =>
+        `Puedes intentar ${weight} kg y volver a ${reps} repeticiones.`,
+      raiseReps: (weight: string, reps: number) =>
+        `Puedes intentar ${weight} kg para llegar a ${reps} repeticiones en alguna serie.`,
+      maintainBody: (reps: number) =>
+        `Puedes intentar llegar a ${reps} repeticiones en alguna serie.`,
+      effortHigh: (weight: string) =>
+        `Puedes mantener ${weight} kg: el esfuerzo de la última vez fue muy alto para subir la carga.`,
+      belowMinOnce: (weight: string, reps: number) =>
+        `Puedes mantener ${weight} kg y buscar ${reps} repeticiones. Una sola sesión no cambia la carga.`,
+      belowMinTwice: (weight: string, alt: string) =>
+        `Dos sesiones seguidas quedaron bajo el mínimo. Puedes probar ${weight} kg (o ${alt} kg si prefieres una baja mayor).`,
+      rangeTop: (reps: number) =>
+        `Llegaste a ${reps} repeticiones en todas las series. Puedes probar una variante más difícil o sumar carga.`,
+      beat: (value: string) => `Puedes intentar superar tu mejor valor anterior: ${value}.`,
+      why: 'Por qué',
+      whyIntro: 'Sesiones usadas, de la más reciente a la más vieja:',
+      rule: {
+        raise:
+          'En las dos últimas sesiones usaste el mismo peso y llegaste al máximo del rango en todas las series.',
+        more_reps: 'Todavía hay repeticiones por ganar dentro del rango antes de subir el peso.',
+        effort_high:
+          'El esfuerzo promedio de la última sesión fue de RPE 9,5 o más: no se sugiere subir la carga.',
+        below_min_once:
+          'En la última sesión no llegaste al mínimo del rango. Una sola sesión no baja la carga.',
+        below_min_twice: 'En las dos últimas sesiones no llegaste al mínimo del rango.',
+        range_top_bodyweight: 'Con peso corporal no hay incremento de carga definido.',
+        beat_previous: 'En duración y distancia solo se compara con el valor anterior.',
+      } as Record<string, string>,
+      noEffort: 'Sin esfuerzo registrado: la sugerencia usa solo el rendimiento.',
+      criterion:
+        'Es una convención de entrenamiento, no un resultado de un estudio. Puedes cambiarla.',
+      ignore: 'Ignorar',
+      changeCriterion: 'Cambiar el criterio',
+      settings: {
+        title: 'Criterio de progresión',
+        repMin: 'Repeticiones mínimas',
+        repMax: 'Repeticiones máximas',
+        increment: 'Incremento de carga (kg)',
+        incrementHint: 'Con 0 se progresa por repeticiones, sin subir el peso.',
+        enabled: 'Mostrar sugerencias para este ejercicio',
+        save: 'Guardar criterio',
+        saving: 'Guardando…',
+        saved: 'Criterio guardado',
+        reset: 'Usar los valores por defecto',
+      },
+      errors: {
+        generic: 'No pudimos guardar el criterio.',
+        out_of_range: 'Alguno de los valores está fuera de lo permitido.',
+        range_inverted: 'El mínimo debe ser menor que el máximo.',
+        not_found: 'No encontramos ese ejercicio.',
+        request_required: 'No pudimos guardar el criterio.',
+        required: 'No pudimos guardar el criterio.',
+      } as Record<string, string>,
+      validation: {
+        reps: 'Las repeticiones van de 1 a 50, enteras.',
+        range: 'El mínimo debe ser menor que el máximo.',
+        increment: 'El incremento va de 0 a 20 kg, en pasos de 0,25.',
+      },
+    },
     setEffort: {
       button: 'Esfuerzo',
       open: (number: number) => `Esfuerzo y nota de la serie ${number}`,
