@@ -5,6 +5,7 @@ import { LoadingState } from '../../components/LoadingState'
 import { es } from '../../copy/es'
 import { useExercise } from '../exercises/useExercise'
 import { HistoryEntryView } from './HistoryEntryView'
+import { SuggestionCard } from './progression/SuggestionCard'
 import { useExerciseHistory } from './useExerciseHistory'
 
 const h = es.training.history
@@ -33,6 +34,10 @@ export function ExerciseHistoryPage() {
             {es.trainingProgress.seeProgress}
           </Link>
         </div>
+      ) : null}
+
+      {exercise.data ? (
+        <SuggestionCard exerciseId={id} measurementType={exercise.data.measurement_type} />
       ) : null}
 
       {history.isPending ? <LoadingState /> : null}
