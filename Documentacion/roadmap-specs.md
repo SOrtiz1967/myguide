@@ -233,5 +233,6 @@ Implementadas y verificadas localmente. La 014 pide al entrar por primera vez se
 
 Origen: [`MyGuide_nuevas_specs.md`](../MyGuide_nuevas_specs.md). Umbrales revisados en `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas-specs`). Orden de implementación: A (025, 026, 027, 029), B (030 a 035; la 035 depende de la 033), C (028, 036, 037), D (038). Cada spec se integra a `main` antes de empezar la siguiente.
 
+- **026 Macros por comida:** implementada (`specs/026-macros-por-comida/`): `meal_entries.original_estimate`, fibra y sodio solo con dato, ajuste de la cantidad de un ítem estimado (multiplicador sobre la estimación original, sin IA) y `MacroProgress`, que aparece cuando exista un objetivo de macros (spec 027). Los ítems estimados antes de esta spec no tienen estimación original y no se ajustan. Se corrió el e2e de comidas y estimación; falta la suite completa.
 - **029 RIR/RPE y esfuerzo por serie:** implementada (`specs/029-rir-rpe-esfuerzo/`): `session_sets.effort_rpe` (1 a 10, pasos de 0,5) y `note`; el esfuerzo por ejercicio no cambia. Se corrió el e2e de entrenamiento (sesión, historial, progreso, corrección) y el propio; falta la suite completa.
 - **025 Perfil de atleta:** implementada (`specs/025-perfil-de-atleta/`); falta la corrida de la suite e2e completa.
