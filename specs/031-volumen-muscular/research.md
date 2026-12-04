@@ -11,9 +11,9 @@
 
 ## Decisión 2: series directas e indirectas
 
-**Decisión**: directa para músculos primarios, indirecta para secundarios; sin ponderar (no se cuenta 0,5 por serie indirecta).
-**Razón**: simple, explicable y sin supuestos ocultos. La literatura discute factores de ponderación para el volumen indirecto, pero no hay consenso. Mostrar los dos números por separado evita imponer uno.
-**Fuentes a verificar**: revisiones de Schoenfeld sobre dosis-respuesta del volumen semanal e hipertrofia (2017, 2019) y su discusión sobre volumen indirecto.
+**Decisión**: directa para músculos primarios, indirecta para secundarios. La base devuelve los dos conteos por separado; la aplicación calcula el total ponderado como directas + 0,5 × indirectas y muestra los tres números.
+**Razón**: la serie indirecta aporta menos estímulo que la directa y 0,5 es la ponderación con mayor respaldo relativo (Pelland 2026, preprint leído; el artículo final no). Es un valor de producto con respaldo parcial: queda en una constante del cliente (`INDIRECT_WEIGHT`) y se declara en pantalla.
+**Valores definidos**: `Documentacion/investigacion/valores-definidos-028-038.md`.
 
 ## Decisión 3: no hay «series recomendadas»
 
@@ -47,3 +47,13 @@ Fuente: `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas
 - Series indirectas: ponderación 0,5 con mayor respaldo relativo (Pelland 2026; texto completo no leído). A confirmar.
 - Frecuencia: sin efecto a volumen igualado (Schoenfeld 2019; Grgic 2018): no penalizar 1 vez/semana.
 - Serie efectiva: Robinson/Pelland 2024 sugiere 0–5 RIR (solo nota de prensa); definir RIR ≤4 y excluir calentamiento es práctica común, no hallazgo.
+
+
+## Valores aplicados al implementar (2026-12-03)
+
+- Total ponderado = directas + 0,5 × indirectas. Referencia orientativa de 10 a 20 series ponderadas por músculo y semana; **sin techo**: por encima solo se pide revisar si es sostenible.
+- «Muy pocas»: menos de 4 series ponderadas (dosis mínima efectiva de unas 4 por semana, Pelland 2026).
+- Aviso suave: más de 12 series directas del grupo en una sola sesión (heurística de producto).
+- Series con esfuerzo cargado de RIR mayor que 5 (RPE menor que 5) no cuentan cuando el esfuerzo existe (spec 029); sin esfuerzo cuentan. Se informa cuántas se dejaron fuera.
+- Comparación: promedio de hasta 4 semanas cerradas con sesiones, mínimo 3; «similar» dentro de ±15 % (heurística de producto).
+- La base devuelve los días y las sesiones (no su cantidad) para unir músculos en grupos sin contar dos veces el mismo día.

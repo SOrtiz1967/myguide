@@ -38,8 +38,8 @@ No hay violaciones que justificar.
 
 ## Contratos (función de base)
 
-- `muscle_volume(from_date date, to_date date) returns table (week_start date, muscle text, direct_sets integer, indirect_sets integer, session_days smallint, direct_session_days smallint, sessions_with_sets smallint)`: máximo 52 semanas por llamada. Devuelve una fila por semana y músculo con series; las semanas sin sesiones completas no aparecen (el cliente las distingue de «0 series» con `training_weeks()` o con el conteo de sesiones, ver `data-model.md`). Error `session_expired` si la sesión venció.
-- `muscle_volume_weeks(from_date date, to_date date) returns table (week_start date, sessions smallint, sets_without_muscle integer)`: semanas con sesiones completas y las series sin grupo.
+- `muscle_volume(from_date date, to_date date) returns table (week_start date, muscle text, direct_sets integer, indirect_sets integer, days date[], direct_days date[], session_ids uuid[], direct_session_ids uuid[])`: máximo 52 semanas por llamada. Devuelve una fila por semana y músculo con series; las semanas sin sesiones completas no aparecen (el cliente las distingue de «0 series» con `training_weeks()` o con el conteo de sesiones, ver `data-model.md`). Error `session_expired` si la sesión venció.
+- `muscle_volume_weeks(from_date date, to_date date) returns table (week_start date, sessions smallint, sets_without_muscle integer, light_sets integer)`: semanas con sesiones completas y las series sin grupo.
 
 ## Estructura de archivos
 

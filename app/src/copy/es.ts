@@ -1995,6 +1995,93 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 031: volumen por grupo muscular. Informa el dato y sugiere revisarlo; nunca fija una cantidad «necesaria».
+  volume: {
+    title: 'Volumen por grupo muscular',
+    intro:
+      'Cuántas series registraste por grupo muscular en cada semana. Solo cuentan las sesiones realizadas.',
+    back: 'Volver al entrenamiento',
+    seeVolume: 'Volumen por músculo',
+    weekLabel: 'Semana',
+    weekOption: (from: string, to: string, inProgress: boolean) =>
+      `Del ${from} al ${to}${inProgress ? ' (en curso)' : ''}`,
+    inProgress:
+      'Semana en curso: todavía le faltan días, así que no se compara como una semana cerrada.',
+    loadError: 'No pudimos cargar el volumen.',
+    offline: 'No hay conexión. No pudimos cargar el volumen.',
+    empty: 'Todavía no hay sesiones realizadas',
+    emptyBody:
+      'Cuando registres sesiones como realizadas, vas a ver cuántas series recibió cada grupo muscular.',
+    noData: 'Sin datos: no hubo sesiones realizadas esta semana.',
+    rule: 'Una serie cuenta como directa para los músculos principales del ejercicio y como indirecta para los secundarios. Si un ejercicio tiene dos músculos principales, la serie cuenta como directa para cada uno. Las series indirectas suman la mitad al total ponderado.',
+    warmupNote:
+      'Todas las series registradas cuentan, incluidas las de calentamiento, porque no hay una marca para distinguirlas. Las series con un esfuerzo cargado muy liviano (más de 5 repeticiones en reserva, es decir menos de RPE 5) no se cuentan.',
+    lightNote: (count: number) =>
+      `${count} ${count === 1 ? 'serie liviana no se contó' : 'series livianas no se contaron'} (esfuerzo cargado de RIR mayor que 5).`,
+    withoutMuscle: (count: number) =>
+      `${count} ${count === 1 ? 'serie' : 'series'} sin grupo: el ejercicio no tiene músculos cargados. Completalos desde el ejercicio.`,
+    fullBody: (count: number) =>
+      `${count} ${count === 1 ? 'serie' : 'series'} de ejercicios de cuerpo completo, que no suman a ningún grupo.`,
+    guide:
+      'Referencia habitual: entre 10 y 20 series ponderadas por músculo y semana. Es orientativa, no un objetivo: depende de tu experiencia, tu recuperación y lo que buscás.',
+    groups: {
+      chest: 'Pecho',
+      back: 'Espalda',
+      shoulders: 'Hombros',
+      biceps: 'Bíceps',
+      triceps: 'Tríceps',
+      forearms: 'Antebrazos',
+      quadriceps: 'Cuádriceps',
+      hamstrings: 'Isquiotibiales',
+      glutes: 'Glúteos',
+      calves: 'Pantorrillas',
+      hips: 'Aductores y abductores',
+      abdominals: 'Abdominales',
+      neck: 'Cuello',
+    },
+    row: {
+      weighted: (value: string) => `${value} series ponderadas`,
+      direct: (count: number) => `${count} directas`,
+      indirect: (count: number) => `${count} indirectas`,
+      frequency: (days: number, directDays: number) =>
+        `${days} ${days === 1 ? 'día' : 'días'} (${directDays} con series directas)`,
+      perSession: (value: string) => `${value} series directas por sesión`,
+      noSessionSets: 'Sin series directas',
+      zero: '0 series esta semana',
+      chart: 'Ver semanas',
+      chartOpen: 'Viendo semanas',
+    },
+    bands: {
+      none: 'Sin series este grupo esta semana.',
+      veryLow: 'Muy pocas series: menos de 4 ponderadas. Revisá si es lo que querías.',
+      low: 'Por debajo de la referencia habitual. Revisá si coincide con tu objetivo.',
+      guide: 'Dentro de la referencia habitual.',
+      high: 'Por encima de la referencia habitual. Revisá si es sostenible y si tu rendimiento progresa.',
+    },
+    sessionWarning:
+      'Muchas series directas del grupo en una sola sesión (más de 12). Revisá si podés repartirlas.',
+    compare: {
+      title: 'Contra tus semanas anteriores',
+      insufficient:
+        'Sin información suficiente para comparar: hacen falta al menos 3 semanas cerradas con sesiones entre las últimas 4.',
+      basis: (weeks: number) => `Promedio de las últimas ${weeks} semanas cerradas con sesiones.`,
+      up: (percent: string, average: string) =>
+        `${percent} por encima de tu promedio (${average} series).`,
+      down: (percent: string, average: string) =>
+        `${percent} por debajo de tu promedio (${average} series).`,
+      similar: (average: string) => `Parecido a tu promedio (${average} series).`,
+      noBase: 'Sin series en las semanas anteriores para comparar.',
+      suggestion: 'Revisalo con tu objetivo y con cómo te va en los ejercicios.',
+    },
+    chart: {
+      title: (group: string) => `${group}: series ponderadas por semana`,
+      label: 'Series ponderadas por semana',
+      week: (from: string, to: string) => `Semana del ${from} al ${to}`,
+      current: ' (en curso)',
+      noSessions: 'Sin sesiones realizadas',
+      sets: (value: string) => `${value} series`,
+    },
+  },
   // Spec 011 (privacidad y ciclo de vida). Lenguaje claro y neutral; sin presión para quedarse (Principio IV).
   privacy: {
     navLink: 'Tus datos',
