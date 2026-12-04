@@ -47,3 +47,17 @@ Fuente: `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas
 - No existe definición de plateau en N sesiones/semanas en literatura revisada. «5 sesiones» es **heurística propia**; etiquetarla así.
 - Ruido del 1RM ~4,2 % (Grgic 2020): una variación menor no es señal. Escalar el mínimo por nivel (más sesiones en avanzados) y comparar con RIR comparable.
 - Lenguaje neutro: «sin progreso reciente», nunca diagnóstico. Marco por nivel del ACSM 2009; tasas por nivel (~40/20/10/2 %) sin verificar.
+
+
+## Valores aplicados al implementar (2026-12-04)
+
+Fuente: `Documentacion/investigacion/valores-definidos-028-038.md`. Todos son criterios de producto, no umbrales científicos.
+
+- Sesiones sin mejora y semanas mínimas del tramo según el nivel del perfil: principiante 4 sesiones en 3 semanas, intermedio 5 en 4, avanzado 6 en 6; ventana de 12 semanas (16 para avanzados). Sin nivel declarado se usa el intermedio y se dice.
+- Referencia: mediana de las 2 a 3 mejores sesiones anteriores (por volumen), con al menos 2 sesiones previas; la mejor sola sesga por ruido.
+- Mejora clara: +1 incremento de carga (2,5 kg), o +1 repetición en la serie principal con la misma carga o más, o +5 % de volumen (el 2 % del plan queda bajo el ruido del 1RM, ~4 %), o el mismo rendimiento con un punto menos de RPE (eso evita el aviso y se indica).
+- Descartar: el aviso reaparece cuando el ejercicio suma 3 sesiones realizadas más.
+- Factores observables: sueño (30 min de diferencia y al menos 70 % de los días con dato en ambos períodos), esfuerzo promedio (0,5 RPE y 3 sesiones con esfuerzo por período), frecuencia (1 sesión por semana) y volumen semanal del grupo principal (3 series ponderadas y 2 semanas con sesiones por período), contra las 4 semanas anteriores. Sin datos suficientes el factor se informa como faltante.
+- Pospuesto: balance energético (necesita el objetivo calórico vigente por día) y recuperación declarada (spec 034); se agregan cuando existan. Reiniciar la comparación cuando cambia el rango de repeticiones (spec 030) queda fuera de esta spec.
+- El control de descarga y pausa vive en `/entrenamiento/estancamiento` (enlazado desde Entrenamiento) en vez de en el calendario.
+- `stagnation_dismissals.exercise_id` usa `on delete set null` (los guardianes de la Constitution prohíben la cascada hacia `exercises`); el modelo original decía cascada.

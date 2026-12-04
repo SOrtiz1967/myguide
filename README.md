@@ -39,6 +39,7 @@ Desarrollada con **Spec-Driven Development** (Spec Kit). Los principios del proy
 | 030 Progresión de entrenamiento             | Implementada en la rama `030-progresion-entrenamiento`: sugerencia por ejercicio (doble progresión, sin IA, ignorable, con su porqué) y criterio editable; pgTAP, Vitest y e2e de entrenamiento pasan                   |
 | 031 Volumen muscular                        | Implementada en la rama `031-volumen-muscular`: series directas e indirectas (0,5) por grupo y semana, instantánea de músculos en la sesión, comparación con las 4 semanas cerradas anteriores; pgTAP, Vitest y e2e pasan |
 | 032 PRs y récords                           | Implementada en la rama `032-prs-records`: récords derivados del historial (peso, repeticiones, volumen, 1RM estimado por Epley con margen, por rango, duración y distancia), aviso sobrio en la sesión y lista en la evolución del ejercicio; pgTAP, Vitest y e2e pasan |
+| 033 Detección de estancamiento              | Implementada en la rama `033-deteccion-estancamiento`: criterio por nivel (4/5/6 sesiones), referencia robusta, factores observables sin causalidad, descargas y pausas (`training_periods`) y avisos descartables; pgTAP, Vitest y e2e pasan |
 | 031 a 038                                   | Con spec, plan y tareas en sus ramas; sin implementar                                                                                                                                                                   |
 
 ## Stack
