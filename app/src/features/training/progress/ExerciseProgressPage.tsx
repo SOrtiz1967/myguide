@@ -15,6 +15,7 @@ import { useEffortScale } from '../useEffortScale'
 import { ProgressChart } from './ProgressChart'
 import { buildProgressSeries, compareRanges } from './series'
 import { useExerciseProgress } from './useProgress'
+import { RecordsPanel } from '../records/RecordsPanel'
 
 const copy = es.trainingProgress
 
@@ -173,6 +174,9 @@ export function ExerciseProgressPage() {
           </div>
           {comparing && comparison ? <ComparePanel comparison={comparison} unit={unit} /> : null}
         </section>
+      ) : null}
+      {progress.isSuccess && rows.length > 0 ? (
+        <RecordsPanel exerciseId={id} exerciseName={name} />
       ) : null}
     </div>
   )
