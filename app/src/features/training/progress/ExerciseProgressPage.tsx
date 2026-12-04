@@ -16,6 +16,7 @@ import { ProgressChart } from './ProgressChart'
 import { buildProgressSeries, compareRanges } from './series'
 import { useExerciseProgress } from './useProgress'
 import { RecordsPanel } from '../records/RecordsPanel'
+import { StagnationCard } from '../stagnation/StagnationCard'
 
 const copy = es.trainingProgress
 
@@ -174,6 +175,9 @@ export function ExerciseProgressPage() {
           </div>
           {comparing && comparison ? <ComparePanel comparison={comparison} unit={unit} /> : null}
         </section>
+      ) : null}
+      {progress.isSuccess && rows.length > 0 ? (
+        <StagnationCard exerciseId={id} rows={rows} />
       ) : null}
       {progress.isSuccess && rows.length > 0 ? (
         <RecordsPanel exerciseId={id} exerciseName={name} />

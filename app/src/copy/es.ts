@@ -1995,6 +1995,108 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 033: detección de estancamiento. Observación neutral: sin diagnóstico, sin culpar y sin lenguaje causal.
+  stagnation: {
+    title: 'Progreso reciente',
+    intro:
+      'Ejercicios en los que las últimas sesiones no mejoraron con claridad. Es una observación para revisar, no un diagnóstico: el criterio es nuestro (no hay una definición científica) y se explica en cada caso.',
+    back: 'Volver al entrenamiento',
+    seePage: 'Progreso reciente y descargas',
+    loadError: 'No pudimos cargar el progreso reciente.',
+    offline: 'No hay conexión. No pudimos cargar el progreso reciente.',
+    none: 'No hay ejercicios con sesiones seguidas sin progreso.',
+    noneBody: 'Con los criterios de abajo, ningún ejercicio aparece sin progreso reciente.',
+    criteriaTitle: 'Cómo se decide',
+    criteria: (sessions: number, weeks: number, window: number, level: string) =>
+      `Con tu nivel (${level}) se miran las últimas ${sessions} sesiones realizadas de cada ejercicio, que abarquen al menos ${weeks} semanas dentro de las últimas ${window}, sin contar descargas ni pausas. Se comparan con la mediana de tus mejores sesiones anteriores.`,
+    clear:
+      'Cuenta como mejora clara: un incremento de carga, una repetición más en la serie principal, 5 % más de volumen, o el mismo rendimiento con un punto menos de esfuerzo (RPE). Cambios menores son parte de la variación normal.',
+    levelNote: 'No elegiste tu nivel de experiencia: usamos el intermedio.',
+    levels: { beginner: 'principiante', intermediate: 'intermedio', advanced: 'avanzado' },
+    status: {
+      stagnant: 'Posible estancamiento',
+      progressing: 'Hay progreso reciente',
+      effort_improving: 'Mismo rendimiento con menos esfuerzo',
+      insufficient: 'Sin información suficiente',
+    },
+    summary: (sessions: number, from: string, to: string) =>
+      `${sessions} sesiones entre el ${from} y el ${to} sin una mejora clara.`,
+    compared: (baseline: string, best: string) =>
+      `Referencia anterior: ${baseline}. Mejor sesión del tramo: ${best}.`,
+    improved: {
+      weight: 'Subiste la carga en la última tanda.',
+      reps: 'Hiciste una repetición más en la serie principal.',
+      volume: 'El volumen subió 5 % o más.',
+      duration: 'La duración subió 5 % o más.',
+      distance: 'La distancia subió 5 % o más.',
+    },
+    effortImproving:
+      'El peso y las repeticiones se mantuvieron con al menos un punto menos de esfuerzo: eso cuenta como mejora y no se marca estancamiento.',
+    reasons: {
+      few_sessions: 'Todavía no hay suficientes sesiones recientes para comparar.',
+      short_span: 'Las sesiones están muy juntas en el tiempo para sacar una conclusión.',
+      no_baseline: 'Falta historial anterior con qué comparar.',
+    },
+    dismiss: 'Descartar este aviso',
+    dismissed: 'Aviso descartado. Volverá a aparecer solo si pasan 3 sesiones más sin mejora.',
+    dismissError: 'No pudimos descartar el aviso. Probá de nuevo.',
+    seeExercise: 'Ver la evolución',
+    factors: {
+      title: 'También se observa',
+      note: 'Son coincidencias en el mismo período, no explicaciones: no sabemos si influyeron.',
+      missingTitle: 'Sin datos suficientes para mirar',
+      missingNames: {
+        sleep: 'sueño',
+        volume: 'volumen semanal',
+        effort: 'esfuerzo',
+        frequency: 'frecuencia',
+      },
+      sleep: (
+        direction: 'lower' | 'higher',
+        current: string,
+        previous: string,
+        days: number,
+        count: number,
+      ) =>
+        `${direction === 'lower' ? 'Menor' : 'Mayor'} sueño promedio (${current} frente a ${previous} en las 4 semanas anteriores), en ${days} días con ${count} registros.`,
+      effort: (direction: 'lower' | 'higher', current: string, previous: string, count: number) =>
+        `${direction === 'lower' ? 'Menor' : 'Mayor'} esfuerzo promedio por serie (RPE ${current} frente a ${previous}), en ${count} sesiones con esfuerzo cargado.`,
+      frequency: (direction: 'lower' | 'higher', current: string, previous: string, days: number) =>
+        `${direction === 'lower' ? 'Menos' : 'Más'} veces por semana con este ejercicio (${current} frente a ${previous}), durante ${days} días.`,
+      volume: (direction: 'lower' | 'higher', current: string, previous: string, weeks: number) =>
+        `${direction === 'lower' ? 'Menor' : 'Mayor'} volumen semanal del grupo principal (${current} frente a ${previous} series ponderadas), en ${weeks} semanas.`,
+    },
+    periods: {
+      title: 'Descargas y pausas',
+      intro:
+        'Marcá una semana de descarga, vacaciones o una pausa para que no cuente como estancamiento. Las sesiones dentro de un período marcado se dejan fuera.',
+      kind: 'Tipo',
+      kinds: { deload: 'Descarga', pause: 'Pausa' },
+      start: 'Desde',
+      end: 'Hasta',
+      note: 'Nota (opcional)',
+      add: 'Marcar período',
+      saved: 'Período marcado.',
+      remove: 'Quitar',
+      removeLabel: (kind: string, from: string, to: string) =>
+        `Quitar ${kind} del ${from} al ${to}`,
+      removed: 'Período quitado.',
+      empty: 'No marcaste ningún período.',
+      range: (from: string, to: string) => `Del ${from} al ${to}`,
+      errors: {
+        generic: 'No pudimos guardar el período. Revisá los datos.',
+        range_inverted: 'La fecha final no puede ser anterior a la inicial.',
+        too_long: 'Un período dura hasta 90 días y la nota hasta 200 caracteres.',
+        overlap: 'Ya marcaste un período del mismo tipo que se superpone.',
+        required: 'Completá las fechas.',
+        invalid_kind: 'Elegí un tipo.',
+      },
+    },
+    card: {
+      title: 'Progreso reciente',
+      explain: 'Cómo se decide',
+    },
+  },
   // Spec 032: récords personales. Sobrio: informa el dato, sin comparaciones con otras personas ni presión por superarlo.
   records: {
     title: 'Tus récords',
