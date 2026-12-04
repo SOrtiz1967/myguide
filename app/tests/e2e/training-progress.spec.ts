@@ -95,7 +95,12 @@ test('de la historia del ejercicio a su evolución: medidas, períodos y compara
   await expect(panel.getByText('65 kg')).toBeVisible()
   await expect(panel.getByText('52,5 kg')).toBeVisible()
   await expect(panel.getByText(`${p.compare.difference}: +12,5 kg`)).toBeVisible()
-  await expect(page.getByText(/récord|racha|mejoraste|retrocediste/i)).toHaveCount(0)
+  // Solo la evolución no valora (el panel de récords de la spec 032 es aparte).
+  await expect(
+    page
+      .getByRole('region', { name: es.trainingProgress.title })
+      .getByText(/récord|racha|mejoraste|retrocediste/i),
+  ).toHaveCount(0)
 })
 
 test('con menos de 3 sesiones no hay línea y se avisa; sin sesiones hay un estado vacío', async ({

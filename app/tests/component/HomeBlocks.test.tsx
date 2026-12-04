@@ -26,6 +26,9 @@ import {
 } from '../../src/features/training/api'
 import { HomePage } from '../../src/routes/HomePage'
 
+// El objetivo de macros viene de la cuenta (spec 027); estas pruebas no lo necesitan.
+vi.mock('../../src/features/goals/useMacroGoal', () => ({ useMacroGoal: () => null }))
+
 vi.mock('../../src/features/profile/api', () => ({ fetchProfile: vi.fn(), updateProfile: vi.fn() }))
 vi.mock('../../src/features/goals/api', () => ({ fetchGoalHistory: vi.fn() }))
 vi.mock('../../src/features/meals/api', async (importOriginal) => ({

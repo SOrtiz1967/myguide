@@ -11,9 +11,11 @@ import { useToday } from '../../meals/useToday'
 import { ComparePanel } from './ComparePanel'
 import { isMeasurementType, MEASURES_BY_TYPE, UNIT_OF, type MeasureKey } from './measures'
 import { DEFAULT_PERIOD, PERIODS, periodRange, previousRange, type Period } from './periods'
+import { useEffortScale } from '../useEffortScale'
 import { ProgressChart } from './ProgressChart'
 import { buildProgressSeries, compareRanges } from './series'
 import { useExerciseProgress } from './useProgress'
+import { RecordsPanel } from '../records/RecordsPanel'
 
 const copy = es.trainingProgress
 
@@ -26,6 +28,7 @@ export function ExerciseProgressPage() {
   const exercise = useExercise(id)
   const progress = useExerciseProgress(id)
   const today = useToday()
+  const scale = useEffortScale()
   const [period, setPeriod] = useState<Period>(DEFAULT_PERIOD)
   const [chosen, setChosen] = useState<MeasureKey | null>(null)
   const [comparing, setComparing] = useState(false)
@@ -128,6 +131,7 @@ export function ExerciseProgressPage() {
               showTrend={series.showTrend}
               from={axisFrom}
               to={today}
+              scale={scale}
             />
           ) : null}
 
@@ -170,6 +174,9 @@ export function ExerciseProgressPage() {
           </div>
           {comparing && comparison ? <ComparePanel comparison={comparison} unit={unit} /> : null}
         </section>
+      ) : null}
+      {progress.isSuccess && rows.length > 0 ? (
+        <RecordsPanel exerciseId={id} exerciseName={name} />
       ) : null}
     </div>
   )
