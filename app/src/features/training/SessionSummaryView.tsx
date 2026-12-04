@@ -13,6 +13,7 @@ import { anySetEffort, describeSet } from './effortScale'
 import { effortLabel, markLabels, setsCountLabel } from './trainingText'
 import { useEffortScale } from './useEffortScale'
 import { NewRecordBanner } from './records/NewRecordBanner'
+import { SessionChecks } from './recovery/SessionChecks'
 
 const t = es.training
 const s = t.session
@@ -166,6 +167,8 @@ export function SessionSummaryView({
       {session.status === 'completed' && !session.marked_complete ? (
         <Differences plan={plan} draft={draft} />
       ) : null}
+
+      {session.status !== 'cancelled' ? <SessionChecks session={session} /> : null}
 
       {session.session_date_changes.length > 0 ? (
         <section aria-labelledby="recorrido-titulo" className="card flex flex-col gap-2">

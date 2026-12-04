@@ -1995,6 +1995,109 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 034: recuperación y fatiga. Datos de salud personales: opcionales, sin diagnóstico ni lenguaje causal.
+  recovery: {
+    title: 'Cómo llegaste y cómo saliste',
+    intro:
+      'Todo es opcional. Sirve para mirar tus sesiones con más contexto; no cambia tu plan ni te impide entrenar.',
+    pre: {
+      title: 'Antes de entrenar',
+      sleep: 'Sueño de anoche',
+      energy: 'Energía',
+      fatigue: 'Fatiga',
+      stress: 'Estrés',
+      aches: 'Molestias',
+      achesHint: 'Es una nota personal: no se interpreta.',
+      note: 'Nota (opcional)',
+      save: 'Guardar chequeo previo',
+    },
+    post: {
+      title: 'Después de entrenar',
+      performance: 'Rendimiento percibido',
+      difficulty: 'Dificultad',
+      completed: 'Hice lo que quería hacer',
+      completedYes: 'Sí',
+      completedNo: 'No',
+      note: 'Nota (opcional)',
+      save: 'Guardar chequeo posterior',
+    },
+    scales: {
+      level: ['muy baja', 'baja', 'media', 'alta', 'muy alta'],
+      sleep: ['muy malo', 'malo', 'regular', 'bueno', 'muy bueno'],
+      performance: ['muy bajo', 'bajo', 'medio', 'alto', 'muy alto'],
+      difficulty: ['muy fácil', 'fácil', 'media', 'difícil', 'muy difícil'],
+    },
+    scaleGroup: (label: string) => `${label}: de 1 a 5`,
+    scaleOption: (label: string, value: number, text: string) => `${label}: ${value}, ${text}`,
+    clearHint: 'Tocá de nuevo la opción elegida para quitarla.',
+    aches: {
+      neck: 'Cuello',
+      shoulders: 'Hombros',
+      elbows: 'Codos',
+      wrists: 'Muñecas',
+      upper_back: 'Espalda alta',
+      lower_back: 'Espalda baja',
+      hips: 'Caderas',
+      knees: 'Rodillas',
+      ankles: 'Tobillos',
+      other: 'Otra zona',
+    },
+    saved: 'Chequeo guardado.',
+    clear: 'Quitar lo cargado',
+    cleared: 'Chequeo quitado.',
+    loadError: 'No pudimos cargar el chequeo.',
+    errors: {
+      generic: 'No pudimos guardar el chequeo. Revisá los datos.',
+      too_long: 'Las notas admiten hasta 200 caracteres.',
+      too_many: 'Podés indicar hasta 5 zonas.',
+      out_of_range: 'Elegí un valor de 1 a 5.',
+    },
+    page: {
+      title: 'Recuperación y rendimiento',
+      intro:
+        'Relaciones observadas entre cómo llegás a entrenar y cómo rendís. Son coincidencias de tus propios registros, con su período y su cantidad de datos; no explican qué influyó en qué.',
+      back: 'Volver al entrenamiento',
+      seePage: 'Recuperación',
+      loadError: 'No pudimos cargar la recuperación.',
+      offline: 'No hay conexión. No pudimos cargar la recuperación.',
+      insufficient: 'Todavía no hay información suficiente para mostrar un patrón.',
+      insufficientBody:
+        'Hacen falta al menos 8 sesiones con rendimiento comparable (ejercicios con carga y 4 sesiones previas cada uno) y 3 en cada grupo. El dato de sueño sale de lo que registraste en Actividad.',
+      criteria:
+        'Mostramos una diferencia solo si las medianas se separan 10 % o más (6 % o más con 8 sesiones por grupo), porque menos que eso es parte de la variación normal. Es un criterio nuestro, no un estándar.',
+      rangeNote:
+        'Es una estimación con rango: la comparación usa tu propio rendimiento, no un valor ideal.',
+      noTrain: 'Nada de esto bloquea ni desaconseja entrenar.',
+      factorNames: {
+        short_sleep: 'con menos de 6 horas de sueño registradas',
+        high_fatigue: 'con fatiga declarada alta',
+      },
+      pattern: (
+        sessions: number,
+        from: string,
+        to: string,
+        withCount: number,
+        factor: string,
+        direction: 'lower' | 'higher',
+        percent: string,
+        withoutCount: number,
+      ) =>
+        `Entre el ${from} y el ${to}, de ${sessions} sesiones comparables, ${withCount} fueron ${factor}. En esas el rendimiento relativo mediano fue ${percent} ${direction === 'lower' ? 'menor' : 'mayor'} que en las otras ${withoutCount}.`,
+      observed:
+        'Es una relación observada en tus registros: no indica que una cosa influya en la otra.',
+      signal: {
+        fatigue: (checks: number, days: number) =>
+          `Venís declarando fatiga alta en ${checks} chequeos seguidos durante ${days} días.`,
+        energy: (checks: number, days: number) =>
+          `Venís declarando energía baja en ${checks} chequeos seguidos durante ${days} días.`,
+        suggestion:
+          'Podés revisar tu descanso y tu carga de entrenamiento. Si se mantiene, puede ayudar consultarlo con un profesional de la salud.',
+        dismiss: 'Entendido, ocultar',
+        dismissed: 'Nota oculta. Volverá a aparecer solo con una señal nueva.',
+      },
+      noSignal: 'Sin señales persistentes en tus chequeos.',
+    },
+  },
   // Spec 033: detección de estancamiento. Observación neutral: sin diagnóstico, sin culpar y sin lenguaje causal.
   stagnation: {
     title: 'Progreso reciente',

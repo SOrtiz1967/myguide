@@ -50,3 +50,17 @@ Fuente: `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas
 - Mostrar estimación con rango, nunca bloquear una sesión. Sobreentrenamiento: sin marcador único, diagnóstico por exclusión (Meeusen 2013): hablar de «posible fatiga acumulada».
 - Deload (Bell 2023 Delphi: sin cifras; Rogerson 2024: ~6,4 días cada ~5,6 semanas; Coleman 2024: una semana de parada total sin beneficio): sugerencia por señales, opcional.
 - Mínimo de 8 sesiones y 3 por grupo, y diferencia de medianas >5 %: heurísticas propias (el 5 % está bajo el ruido del 1RM, 4,2 %; considerar subirlo).
+
+
+## Valores aplicados al implementar (2026-12-04)
+
+Fuente: `Documentacion/investigacion/valores-definidos-028-038.md`. Todos son criterios de producto salvo donde se indica.
+
+- Escalas de 1 a 5 con etiquetas de texto, todo opcional y sin valor por defecto; tocar de nuevo la opción elegida la quita.
+- Sueño bajo: menos de 6 horas registradas (spec 007). La restricción de sueño redujo la fuerza 2,85 % en un metaanálisis (Craven 2022), por eso el umbral se usa solo para agrupar sesiones, nunca para aconsejar no entrenar.
+- Índice de rendimiento relativo: volumen de la sesión ÷ mediana de las 4 sesiones previas del mismo ejercicio; índice de la sesión = mediana de esos cocientes; hacen falta 2 ejercicios con 4 previas.
+- Patrones: mínimo 8 sesiones con índice y 3 por grupo; solo se reporta una diferencia de medianas de 10 % o más (6 % o más con 8 sesiones por grupo). El 5 % inicial de la spec queda bajo el ruido (cálculo propio: con σ ≈ 4 % y n = 3 el error de la diferencia ronda el 3,3 %).
+- Señal persistente: fatiga alta (4 o 5) o energía baja (1 o 2) en 5 chequeos consecutivos que abarquen 14 días o más. Nota neutral que sugiere revisar descanso y carga y, si se mantiene, consultar a un profesional; no nombra condiciones. El sobreentrenamiento se diagnostica por exclusión (Meeusen 2013), por eso la aplicación no lo intenta.
+- Ocultar la señal se guarda en el navegador (`localStorage`, por señal: tipo y fecha de inicio de la racha); reaparece solo con una racha nueva. No es un dato de salud nuevo: solo recuerda qué nota ya se ocultó.
+- El chequeo se puede cargar en cualquier estado de la sesión que no sea cancelada, sin imponer qué mitad corresponde a cada estado.
+- La relación entre la recuperación declarada y el balance energético (para la spec 033) queda para cuando exista; la 033 ya puede leer `session_checks`.

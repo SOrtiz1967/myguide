@@ -12,6 +12,7 @@ import { ExercisePickerPanel } from './ExercisePickerPanel'
 import { PlanSection, PlanTag } from './PlanVsDone'
 import { LastTime } from './LastTime'
 import { SuggestionCard } from './progression/SuggestionCard'
+import { SessionChecks } from './recovery/SessionChecks'
 import { SessionEditor } from './SessionEditor'
 import { draftFromSession } from './sessionEditorState'
 import { SessionHeader, SessionSummaryView } from './SessionSummaryView'
@@ -116,6 +117,8 @@ function SessionEditorView({
       ) : null}
 
       {finishError ? <ErrorState message={e.finishFailed} /> : null}
+
+      <SessionChecks session={session} />
 
       <SessionEditor
         draft={editor.draft}
