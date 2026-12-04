@@ -28,6 +28,9 @@ vi.mock('../../src/features/auth/useAuth', () => ({
   useAuth: () => ({ session: { user: { id: 'u1' } } }),
 }))
 
+// La escala de esfuerzo viene de la cuenta (spec 029); estas pruebas no la necesitan.
+vi.mock('../../src/features/training/useEffortScale', () => ({ useEffortScale: () => 'rir' }))
+
 const a = es.activity
 const today = new Intl.DateTimeFormat('en-CA').format(new Date())
 

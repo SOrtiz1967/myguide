@@ -3,6 +3,8 @@ import { es } from '../../../copy/es'
 import { formatDate } from '../../../lib/format'
 import { dateTicks, daysBetween, niceTicks, shortDate, xRatio } from '../../measures/weightSeries'
 import { formatMeasure, type Unit } from './measures'
+import type { EffortScale } from '../../athlete/athlete'
+import { formatEffort } from '../effortScale'
 import type { ProgressPoint } from './series'
 
 const copy = es.trainingProgress
@@ -48,6 +50,8 @@ interface ProgressChartProps {
   from: string
   to: string
   stale?: boolean
+  /** Escala en la que se muestra el esfuerzo por serie (spec 029). */
+  scale?: EffortScale
 }
 
 /**
@@ -62,6 +66,7 @@ export function ProgressChart({
   from,
   to,
   stale = false,
+  scale = 'rir',
 }: ProgressChartProps) {
   const [box, width] = useWidth()
   const readoutId = useId()
@@ -111,6 +116,15 @@ export function ProgressChart({
     if (next === null) return
     event.preventDefault()
     setActive(next)
+  }
+
+  // Dos sesiones con el mismo peso y distinto esfuerzo por serie no son equivalentes: se ve el rango de cada una.
+  const setEffortText = (point: ProgressPoint) => {
+    if (point.setEffort === null) return copy.effortNone
+    const { min, max } = point.setEffort
+    if (min === max) return formatEffort(min, scale)
+    const [from, to] = scale === 'rir' ? [max, min] : [min, max]
+    return es.training.setEffort.perSetRange(formatEffort(from, scale), formatEffort(to, scale))
   }
 
   const effortText = (point: ProgressPoint) =>
@@ -277,6 +291,9 @@ export function ProgressChart({
                   {copy.table.effort}
                 </th>
                 <th scope="col" className="px-3 py-2">
+                  {es.training.setEffort.perSetColumn}
+                </th>
+                <th scope="col" className="px-3 py-2">
                   {copy.table.sets}
                 </th>
               </tr>
@@ -289,6 +306,7 @@ export function ProgressChart({
                   </th>
                   <td className="px-3 py-2">{formatMeasure(point.value, unit)}</td>
                   <td className="px-3 py-2">{effortText(point)}</td>
+                  <td className="px-3 py-2">{setEffortText(point)}</td>
                   <td className="px-3 py-2">{point.usedSets}</td>
                 </tr>
               ))}

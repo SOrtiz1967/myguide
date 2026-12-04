@@ -13,7 +13,10 @@ import { MeasuresPage } from '../features/measures/MeasuresPage'
 import { PrivacyPage } from '../features/privacy/PrivacyPage'
 import { TrendsPage } from '../features/trends/TrendsPage'
 import { ActivitySummaryPage } from '../features/training/progress/ActivitySummaryPage'
+import { VolumePage } from '../features/training/volume/VolumePage'
+import { StagnationPage } from '../features/training/stagnation/StagnationPage'
 import { ExerciseProgressPage } from '../features/training/progress/ExerciseProgressPage'
+import { AthleteProfilePage } from '../features/athlete/AthleteProfilePage'
 import { SupplementsPage } from '../features/supplements/SupplementsPage'
 import { ProgressPhotosPage } from '../features/progress-photos/ProgressPhotosPage'
 import { OnboardingPage } from '../features/onboarding/OnboardingPage'
@@ -86,6 +89,7 @@ export const routes: RouteObject[] = [
               { path: '/medidas', element: <MeasuresPage /> },
               { path: '/fotos', element: <ProgressPhotosPage /> },
               { path: '/suplementos', element: <SupplementsPage /> },
+              { path: '/perfil/atleta', element: <AthleteProfilePage /> },
               { path: '/privacidad', element: <PrivacyPage /> },
               { path: '/tendencias', element: <TrendsPage /> },
               { path: '/actividad', element: <ActivityPage /> },
@@ -93,6 +97,8 @@ export const routes: RouteObject[] = [
               { path: '/entrenamiento/dia/:fecha', element: <TrainingDayPage /> },
               { path: '/entrenamiento/sesion/:id', element: <SessionPage /> },
               { path: '/entrenamiento/resumen', element: <ActivitySummaryPage /> },
+              { path: '/entrenamiento/volumen', element: <VolumePage /> },
+              { path: '/entrenamiento/estancamiento', element: <StagnationPage /> },
               { path: '/entrenamiento/rutinas', element: <RoutinesPage /> },
               { path: '/entrenamiento/rutinas/nueva', element: <RoutineFormPage /> },
               { path: '/entrenamiento/rutinas/:id', element: <RoutineDetailPage /> },

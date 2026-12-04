@@ -9,7 +9,10 @@ import { DeleteSession } from './DeleteSession'
 import { PlannedActions } from './PlannedActions'
 import { Differences, PlanList } from './PlanVsDone'
 import { draftFromSession } from './sessionEditorState'
-import { effortLabel, markLabels, setsCountLabel, summarizeSet } from './trainingText'
+import { anySetEffort, describeSet } from './effortScale'
+import { effortLabel, markLabels, setsCountLabel } from './trainingText'
+import { useEffortScale } from './useEffortScale'
+import { NewRecordBanner } from './records/NewRecordBanner'
 
 const t = es.training
 const s = t.session
@@ -37,12 +40,14 @@ export function SessionHeader({ session }: { session: WorkoutSession }) {
 
 /** Lo realizado: cada ejercicio con sus series (con unidades), su esfuerzo percibido y su nota. */
 export function DoneList({ session }: { session: WorkoutSession }) {
+  const scale = useEffortScale()
   const exercises = [...session.session_exercises].sort((a, b) => a.position - b.position)
   if (exercises.length === 0) return <p className="text-muted">{s.noExercises}</p>
   return (
     <ul className="flex flex-col gap-4">
       {exercises.map((exercise) => {
         const sets = [...exercise.session_sets].sort((a, b) => a.position - b.position)
+        const hasSetEffort = anySetEffort(sets)
         return (
           <li key={exercise.id} className="flex flex-col gap-2 card-inset p-4">
             <div className="min-w-0">
@@ -54,7 +59,10 @@ export function DoneList({ session }: { session: WorkoutSession }) {
             {sets.length > 0 ? (
               <ol className="ml-5 list-decimal">
                 {sets.map((set) => (
-                  <li key={set.id}>{summarizeSet(exercise.measurement_type, set)}</li>
+                  <li key={set.id}>
+                    {describeSet(exercise.measurement_type, set, scale, hasSetEffort)}
+                    {set.note ? <span className="text-muted"> — {set.note}</span> : null}
+                  </li>
                 ))}
               </ol>
             ) : null}
@@ -149,6 +157,10 @@ export function SessionSummaryView({
           </h2>
           <DoneList session={session} />
         </section>
+      ) : null}
+
+      {session.status === 'completed' && !session.marked_complete ? (
+        <NewRecordBanner session={session} />
       ) : null}
 
       {session.status === 'completed' && !session.marked_complete ? (
