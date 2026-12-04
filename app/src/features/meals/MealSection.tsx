@@ -7,20 +7,22 @@ import { entryQuantityText } from './entryText'
 import { mealLabel, type Meal } from './meals'
 import { RepeatMeal } from './RepeatMeal'
 import { SaveAsFoodPanel } from './SaveAsFoodPanel'
-import { formatTotal, TOTAL_KEYS, type Total, type TotalKey } from './mealTotals'
+import { formatTotal, OPTIONAL_KEYS, TOTAL_KEYS, type Total, type TotalKey } from './mealTotals'
 
 const UNITS: Record<TotalKey, Unit> = {
   energy_kcal: 'kcal',
   protein_g: 'g',
   carbs_g: 'g',
   fat_g: 'g',
+  fiber_g: 'g',
+  sodium_mg: 'mg',
 }
 
 /** Los valores de energía y macronutrientes, cada uno con su unidad y los faltantes marcados. */
 export function TotalsList({ totals }: { totals: Record<TotalKey, Total> }) {
   return (
     <dl className="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
-      {TOTAL_KEYS.map((key) => (
+      {[...TOTAL_KEYS, ...OPTIONAL_KEYS.filter((key) => totals[key].value !== null)].map((key) => (
         <div key={key} className="flex flex-wrap justify-between gap-x-3">
           <dt className="text-muted">{es.meals.nutrients[key]}</dt>
           <dd className="tabular-nums">{formatTotal(totals[key], UNITS[key])}</dd>

@@ -2,12 +2,18 @@
 // Un valor que falta es `null`, nunca 0: el total lo dice ("al menos 45 g · falta en 2 ítems").
 import { formatValue, type Unit } from '../foods/nutrition'
 
-export type TotalKey = 'energy_kcal' | 'protein_g' | 'carbs_g' | 'fat_g'
+export type CoreKey = 'energy_kcal' | 'protein_g' | 'carbs_g' | 'fat_g'
+/** Fibra y sodio solo se muestran cuando algún ítem tiene el dato (spec 026, FR-001). */
+export type OptionalKey = 'fiber_g' | 'sodium_mg'
+export type TotalKey = CoreKey | OptionalKey
 
-export const TOTAL_KEYS: readonly TotalKey[] = ['energy_kcal', 'protein_g', 'carbs_g', 'fat_g']
+/** Se muestran siempre; sin ningún dato dicen «sin dato». */
+export const TOTAL_KEYS: readonly CoreKey[] = ['energy_kcal', 'protein_g', 'carbs_g', 'fat_g']
+export const OPTIONAL_KEYS: readonly OptionalKey[] = ['fiber_g', 'sodium_mg']
 
-/** Los valores de un ítem que entran en los totales. */
-export type EntryValues = Record<TotalKey, number | null>
+/** Los valores de un ítem que entran en los totales; fibra y sodio pueden faltar del todo. */
+export type EntryValues = Record<CoreKey, number | null> &
+  Partial<Record<OptionalKey, number | null>>
 
 export interface Total {
   /** Suma de lo informado; `null` si ningún ítem informa el nutriente. */
@@ -28,7 +34,7 @@ function sumKey(entries: EntryValues[], key: TotalKey): Total {
   let informed = 0
   for (const entry of entries) {
     const value = entry[key]
-    if (value === null) continue
+    if (value === null || value === undefined) continue
     sum += value
     informed++
   }
@@ -48,6 +54,8 @@ export function sumEntries(entries: EntryValues[]): Record<TotalKey, Total> {
     protein_g: sumKey(entries, 'protein_g'),
     carbs_g: sumKey(entries, 'carbs_g'),
     fat_g: sumKey(entries, 'fat_g'),
+    fiber_g: sumKey(entries, 'fiber_g'),
+    sodium_mg: sumKey(entries, 'sodium_mg'),
   }
 }
 

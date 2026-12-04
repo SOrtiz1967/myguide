@@ -60,6 +60,9 @@ export interface SessionSet {
   weight_kg: number | null
   duration_s: number | null
   distance_km: number | null
+  /** Esfuerzo de la serie en RPE (1 a 10, pasos de 0,5); `null` si no se indicó (spec 029). */
+  effort_rpe?: number | null
+  note?: string | null
 }
 
 export interface SessionExercise {
@@ -114,7 +117,14 @@ export interface HistoryEntry {
   measurement_type: MeasurementType
   effort: number | null
   note: string | null
-  sets: Array<{ reps?: number; weight_kg?: number; duration_s?: number; distance_km?: number }>
+  sets: Array<{
+    reps?: number
+    weight_kg?: number
+    duration_s?: number
+    distance_km?: number
+    effort_rpe?: number
+    note?: string
+  }>
   total_estimate: number
 }
 

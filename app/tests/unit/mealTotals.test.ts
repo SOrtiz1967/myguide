@@ -90,3 +90,39 @@ describe('formatTotal (FR-015, FR-016)', () => {
     expect(formatTotal(totals.carbs_g, 'g')).toBe('3,5 g')
   })
 })
+
+// Spec 026 (FR-001, FR-002, FR-003): fibra y sodio solo cuando hay dato; la suma de las comidas es el total del día.
+describe('fibra y sodio', () => {
+  it('sin ningún dato el total es «sin dato», no 0', () => {
+    const totals = sumEntries([entry(), entry()])
+    expect(totals.fiber_g.value).toBeNull()
+    expect(totals.sodium_mg.value).toBeNull()
+  })
+
+  it('con dato parcial suma lo informado y dice cuántos faltan', () => {
+    const totals = sumEntries([
+      entry({ fiber_g: 3, sodium_mg: 200 }),
+      entry({ fiber_g: null, sodium_mg: 100 }),
+      entry(),
+    ])
+    expect(totals.fiber_g).toEqual({ value: 3, missing: 2, count: 3, complete: false })
+    expect(totals.sodium_mg).toEqual({ value: 300, missing: 1, count: 3, complete: false })
+  })
+
+  it('un cero real cuenta como dato', () => {
+    expect(sumEntries([entry({ fiber_g: 0 }), entry()]).fiber_g.value).toBe(0)
+  })
+
+  it('FR-003: la suma de los subtotales coincide con el total del día', () => {
+    const breakfast = [entry({ energy_kcal: 300.4, protein_g: 12.3 }), entry({ fat_g: null })]
+    const lunch = [entry({ energy_kcal: 700.2, carbs_g: 80.1 })]
+    const day = sumEntries([...breakfast, ...lunch])
+    const a = sumEntries(breakfast)
+    const b = sumEntries(lunch)
+    for (const key of ['energy_kcal', 'protein_g', 'carbs_g', 'fat_g'] as const) {
+      expect(Math.round(((a[key].value ?? 0) + (b[key].value ?? 0)) * 1e6) / 1e6).toBe(
+        day[key].value,
+      )
+    }
+  })
+})
