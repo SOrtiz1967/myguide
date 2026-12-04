@@ -83,7 +83,7 @@ select tests.clear_authentication();
 -- borrar el ejercicio no arrastra el criterio, que queda huérfano e inofensivo (Principio II) --------------------------
 delete from public.exercises where id = :'ex_a';
 select is(
-  (select count(*) from public.exercise_progression_settings where exercise_id is null), 1::bigint,
+  (select count(*) from public.exercise_progression_settings where exercise_id is null and user_id = :'uid_a'), 1::bigint,
   'al borrar el ejercicio la preferencia queda huérfana en vez de arrastrar datos'
 );
 
