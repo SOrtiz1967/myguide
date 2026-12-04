@@ -1995,6 +1995,54 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 032: récords personales. Sobrio: informa el dato, sin comparaciones con otras personas ni presión por superarlo.
+  records: {
+    title: 'Tus récords',
+    intro:
+      'Los mejores valores que registraste en este ejercicio. Se calculan con tus sesiones realizadas: si corregís o eliminás un registro, se recalculan.',
+    loadError: 'No pudimos cargar los récords.',
+    offline: 'No hay conexión. No pudimos cargar los récords.',
+    empty: 'Todavía no hay récords',
+    emptyBody:
+      'Cuando registres este ejercicio en una sesión realizada, vas a ver tus mejores valores acá.',
+    onlyBaseline: 'Es tu primer registro: queda como punto de partida.',
+    types: {
+      max_weight: 'Mayor peso',
+      reps_at_weight: 'Más repeticiones con el mismo peso',
+      best_set_volume: 'Mejor volumen de una serie',
+      best_session_volume: 'Mejor volumen de una sesión',
+      best_e1rm: '1RM estimado',
+      best_in_range: 'Mayor peso por rango de repeticiones',
+      best_duration: 'Mayor duración',
+      best_distance: 'Mayor distancia',
+    },
+    value: {
+      weightReps: (weight: string, reps: number) => `${weight} kg × ${reps}`,
+      repsAtWeight: (reps: number, weight: string | null) =>
+        weight === null ? `${reps} repeticiones` : `${reps} repeticiones con ${weight} kg`,
+      volume: (value: string) => `${value} kg`,
+      range: (range: string, weight: string, reps: number) =>
+        `${range.replace('-', ' a ')} repeticiones: ${weight} kg × ${reps}`,
+    },
+    e1rm: {
+      estimate: (value: string, margin: string) => `≈ ${value} kg (estimación, ±${margin})`,
+      method:
+        'Método: fórmula de Epley, peso × (1 + repeticiones ÷ 30). Solo se calcula con series de 1 a 10 repeticiones y es más confiable hasta 6. Es una estimación, no una medición.',
+      deadlift: 'En peso muerto estas fórmulas suelen subestimar el 1RM.',
+      significant: 'Mejora de 8 % o más sobre la estimación anterior.',
+    },
+    on: (date: string) => `el ${date}`,
+    session: 'Ver la sesión',
+    baseline: 'Punto de partida',
+    effort: (text: string) => `Esfuerzo: ${text}`,
+    banner: {
+      title: 'Nuevo registro',
+      region: 'Récords de esta sesión',
+      item: (exercise: string, text: string) => `${exercise}: ${text}`,
+      baselineTitle: 'Primer registro',
+      baselineItem: (exercise: string) => `${exercise}: queda como punto de partida.`,
+    },
+  },
   // Spec 031: volumen por grupo muscular. Informa el dato y sugiere revisarlo; nunca fija una cantidad «necesaria».
   volume: {
     title: 'Volumen por grupo muscular',

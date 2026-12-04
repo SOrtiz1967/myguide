@@ -12,6 +12,7 @@ import { draftFromSession } from './sessionEditorState'
 import { anySetEffort, describeSet } from './effortScale'
 import { effortLabel, markLabels, setsCountLabel } from './trainingText'
 import { useEffortScale } from './useEffortScale'
+import { NewRecordBanner } from './records/NewRecordBanner'
 
 const t = es.training
 const s = t.session
@@ -156,6 +157,10 @@ export function SessionSummaryView({
           </h2>
           <DoneList session={session} />
         </section>
+      ) : null}
+
+      {session.status === 'completed' && !session.marked_complete ? (
+        <NewRecordBanner session={session} />
       ) : null}
 
       {session.status === 'completed' && !session.marked_complete ? (

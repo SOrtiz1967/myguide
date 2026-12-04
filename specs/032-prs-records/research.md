@@ -42,3 +42,14 @@ Fuente: `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas
 - Epley (peso × (1 + reps/30)) y Brzycki (peso × 36/(37 − reps)): fórmulas NO verificadas en el original (Epley 1985, Brzycki 1993); comprobar antes de implementar.
 - Precisión mejor con 3–5 reps y se degrada hacia 10+ (Macarilla 2022). Mostrar e1RM solo con ≤10 reps (mejor ≤6), nunca >12, como estimación con ±5 % (2–5 reps) y ±5–10 % (6–10). Peso muerto se subestima 9–14 % en un estudio: aviso aparte.
 - **Decisión revisada**: PR real = cualquier superación del peso por repeticiones (sin umbral). «Progreso significativo» por e1RM: ≥~4–5 % (≥5 % si el e1RM viene de >5 reps o ejercicio nuevo), porque el CV mediano del 1RM es 4,2 % (Grgic 2020). El 2,5 % queda bajo el ruido.
+
+
+## Valores aplicados al implementar (2026-12-04)
+
+Fuente: `Documentacion/investigacion/valores-definidos-028-038.md`.
+
+- Solo Epley (`peso × (1 + repeticiones / 30)`), con 1 a 10 repeticiones y más confiable hasta 6. Se descarta Brzycki: no se pudo verificar en el original y una sola fórmula es más fácil de explicar.
+- Margen mostrado: ±5 % con 1 a 5 repeticiones y ±8 % con 6 a 10 (producto; el error típico del 1RM medido ronda el 4 %, Grgic 2020, fiabilidad test-retest). Redondeo a 0,5 kg.
+- Un peso real mayor al anterior es récord sin umbral. «Mejora significativa» del 1RM estimado: 8 % o más sobre el récord anterior en una sesión. La variante «5 % o más en dos sesiones comparables» no se implementa: necesita sesiones que no son récord y la función solo devuelve eventos de récord.
+- La función devuelve, por sesión, el mejor valor de cada tipo y lo compara con el máximo de las sesiones anteriores: dos series que baten el récord en la misma sesión dan un solo evento, y a igual valor se elige la serie con más repeticiones.
+- `reps_at_weight` tiene un punto de partida por cada peso distinto.
