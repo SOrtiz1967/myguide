@@ -1995,6 +1995,68 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 037: recomendaciones. Sugerencias informativas con su dato, período y confianza; ignorables, sin órdenes.
+  recommendations: {
+    title: 'Esta semana',
+    intro:
+      'Sugerencias calculadas con tus registros, con reglas fijas (sin IA). Cada una dice de dónde sale. Podés ignorarlas.',
+    back: 'Volver al inicio',
+    seePage: 'Ver recomendaciones',
+    none: 'No hay recomendaciones con tus datos actuales.',
+    limits: 'Un área sin datos suficientes no genera recomendaciones.',
+    loadError: 'No pudimos cargar las recomendaciones.',
+    areasLabel: 'Áreas que querés ver',
+    areas: {
+      training: 'Entrenamiento',
+      volume: 'Volumen',
+      recovery: 'Recuperación',
+      nutrition: 'Nutrición',
+    },
+    hiddenAreas: (names: string) => `Ocultas: ${names}.`,
+    origin: 'De dónde sale',
+    period: 'Período',
+    confidence: 'Confianza',
+    confidences: { high: 'alta', medium: 'media', low: 'baja: pocos registros' },
+    action: 'Podés',
+    ignore: 'Ignorar',
+    ignoreLabel: (headline: string) => `Ignorar: ${headline}`,
+    stagnant: {
+      headline: (name: string) => `${name} sin progreso reciente`,
+      origin: (n: number) =>
+        `Las últimas ${n} sesiones no superaron con claridad a las anteriores.`,
+      action: 'revisar descanso, rango de repeticiones o carga, o dejarlo como está.',
+    },
+    progressing: {
+      headline: (name: string) => `${name} viene mejorando`,
+      origin: (n: number) => `Hubo una mejora clara en las últimas ${n} sesiones.`,
+      action: 'mantener el peso e intentar una repetición más.',
+    },
+    lowVolume: {
+      headline: (group: string) => `Pocas series de ${group}`,
+      origin: (sets: string) => `La última semana cerrada sumó ${sets} series ponderadas.`,
+      action: 'sumar alguna serie si ese grupo te interesa.',
+    },
+    adherence: {
+      headline: 'El plan quedó por encima de lo hecho',
+      origin: (percent: string) => `Hiciste el ${percent} de las sesiones planificadas.`,
+      action: 'ajustar el plan semanal a lo que hoy te resulta posible.',
+    },
+    signal: {
+      headline: 'Venís declarando poca recuperación',
+      origin: (checks: number, days: number) => `${checks} chequeos seguidos durante ${days} días.`,
+      action: 'revisar descanso y carga; si se mantiene, consultarlo con un profesional.',
+    },
+    protein: {
+      headline: 'Proteína por debajo de tu rango',
+      origin: (avg: string, min: string, days: number) =>
+        `Promedio de ${avg} g en ${days} días registrados; tu rango empieza en ${min} g.`,
+      action: 'sumar un alimento con proteína en alguna comida.',
+    },
+    periods: {
+      weeks: (n: number) => `últimas ${n} semanas`,
+      days: (n: number) => `últimos ${n} días`,
+    },
+  },
   // Spec 036: analizador de rutina. Observaciones neutrales con el dato que las originó; nunca cambia la rutina.
   analysis: {
     title: 'Análisis de la rutina',

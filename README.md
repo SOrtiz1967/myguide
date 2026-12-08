@@ -44,6 +44,7 @@ Desarrollada con **Spec-Driven Development** (Spec Kit). Los principios del proy
 | 035 Adherencia al entrenamiento             | Implementada: plan semanal versionado, porcentaje de 4/8/12 semanas cerradas sin rachas ni culpa; pgTAP, Vitest y e2e pasan |
 | 028 Plan alimentario                        | Implementada (recorte): propuesta diaria desde tus alimentos y objetivo, edición, sustitución, confirmación y lista de compras; pgTAP, Vitest y e2e pasan |
 | 036 Analizador de rutina                    | Implementada: series por grupo, duración estimada y observaciones neutrales por rutina y por semana; Vitest y e2e pasan |
+| 037 Recomendaciones personalizadas          | Implementada: reglas fijas sin IA, con dato, período, confianza y acción; ignorables; Vitest y e2e pasan |
 | 031 a 038                                   | Con spec, plan y tareas en sus ramas; sin implementar                                                                                                                                                                   |
 
 ## Stack

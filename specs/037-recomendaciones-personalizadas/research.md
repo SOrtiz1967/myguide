@@ -50,3 +50,10 @@ Fuente: `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas
 - Filtro de ruido: toda alerta basada en variación de e1RM o peso debe superar el ruido (CV del 1RM 4,2 %; peso ~0,35 % semanal) antes de mostrarse.
 - Declarar en cada regla su tipo: evidencia (rango citado), convención de práctica o decisión de producto.
 - Lenguaje en rangos, confirmación del usuario, opción de ocultar calorías y peso, aviso de no sustituir a un profesional (Levinson 2017; Simpson y Mazzeo 2017; ambos correlacionales).
+
+
+## Alcance implementado (2026-12-08)
+
+- Reglas en el cliente: ejercicio sin progreso o mejorando, series muy bajas (menos de 4 ponderadas) en un grupo principal, adherencia bajo 80 %, señal de recuperación y proteína bajo el rango (al menos 5 días registrados). Máximo 5, 2 por área.
+- Ignorar y ocultar áreas se guardan en el navegador; no hay tabla ni función nuevas.
+- Pendiente: mostrar las últimas calculadas sin conexión.
