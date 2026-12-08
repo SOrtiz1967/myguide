@@ -47,3 +47,10 @@ Fuente: `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas
 - **Decisión revisada**: el +5 % de energía en días de entrenamiento NO tiene respaldo directo. Coste de una sesión de fuerza 3,5–6,0 MET (Compendium 2011) y la periodización por tipo de día se estudió sobre todo en resistencia (Impey 2018). Queda **desactivado por defecto**, opcional y etiquetado como heurística; no presentarlo como evidencia.
 - Proteína por comida: orientación suave 0,25–0,4 g/kg por toma en ≥4 tomas (Schoenfeld y Aragon 2018); la «ventana anabólica» estrecha carece de respaldo (Aragon y Schoenfeld 2013). Nunca como límite.
 - Tolerancias ±10 % y ±15 % por comida: decisión de producto, sin fuente.
+
+
+## Alcance implementado (2026-12-08)
+
+- Hecho: propuesta determinista por día (3, 4 o 5 comidas), tipo de día desde el plan semanal, variación de 5 % opcional y apagada, edición de cantidades, sustitución por equivalentes, confirmar, eliminar y lista de compras de 7 días. Los valores nutricionales los calcula la base desde el catálogo.
+- Candidatos: alimentos propios y los registrados en comidas, sin los evitados del perfil de atleta.
+- Fuera de este recorte para acelerar: horarios y horario de entrenamiento, presupuesto, selector de «disponibles hoy», borrador guardado en el dispositivo, vista semanal propia y prueba de componentes (T008 parcial, T012 parcial, T013).

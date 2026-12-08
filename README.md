@@ -42,6 +42,7 @@ Desarrollada con **Spec-Driven Development** (Spec Kit). Los principios del proy
 | 033 Detección de estancamiento              | Implementada en la rama `033-deteccion-estancamiento`: criterio por nivel (4/5/6 sesiones), referencia robusta, factores observables sin causalidad, descargas y pausas (`training_periods`) y avisos descartables; pgTAP, Vitest y e2e pasan |
 | 034 Recuperación y fatiga                   | Implementada en la rama `034-recuperacion-fatiga`: chequeo previo y posterior opcional por sesión (`session_checks`), patrones con rendimiento relativo (mínimos y ruido declarados), señal persistente con nota neutral; pgTAP, Vitest y e2e pasan |
 | 035 Adherencia al entrenamiento             | Implementada: plan semanal versionado, porcentaje de 4/8/12 semanas cerradas sin rachas ni culpa; pgTAP, Vitest y e2e pasan |
+| 028 Plan alimentario                        | Implementada (recorte): propuesta diaria desde tus alimentos y objetivo, edición, sustitución, confirmación y lista de compras; pgTAP, Vitest y e2e pasan |
 | 031 a 038                                   | Con spec, plan y tareas en sus ramas; sin implementar                                                                                                                                                                   |
 
 ## Stack

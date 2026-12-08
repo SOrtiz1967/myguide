@@ -1995,6 +1995,58 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 028: plan de comidas. Es una propuesta editable: no es una dieta médica ni compensa nada del día anterior.
+  mealPlan: {
+    title: 'Plan de comidas',
+    intro:
+      'Una propuesta para un día armada con tus alimentos y tu objetivo. Podés cambiar todo; lo planificado no es lo que comiste.',
+    back: 'Volver a comidas',
+    seePage: 'Plan de comidas',
+    date: 'Día',
+    meals: 'Comidas del día',
+    mealsOption: (n: number) => `${n} comidas`,
+    dayType: 'Tipo de día',
+    dayTypes: { rest: 'Descanso', training: 'Entrenamiento' },
+    dayTypeNote: 'Se toma del plan semanal de entrenamiento y lo podés cambiar.',
+    vary: 'Sumar 5 % de energía en días de entrenamiento (opcional)',
+    varyNote:
+      'Es una opción para organizarte, sin respaldo científico directo. Mantiene tu promedio semanal: la diferencia sale solo de carbohidratos.',
+    needGoal: 'Para armar un plan necesitás un objetivo calórico y de macros.',
+    goToGoal: 'Definir mi objetivo',
+    needFoods:
+      'Faltan alimentos para armar la propuesta: hacen falta al menos uno rico en proteína y uno rico en carbohidratos entre tus alimentos propios o los que registraste.',
+    goToFoods: 'Ver alimentos',
+    loadError: 'No pudimos cargar el plan de comidas.',
+    generate: 'Armar propuesta',
+    target: (kcal: string, p: string, c: string, f: string) =>
+      `Objetivo del día: ${kcal} kcal · proteína ${p} g · carbohidratos ${c} g · grasas ${f} g`,
+    total: (kcal: string, p: string, c: string, f: string) =>
+      `Propuesta: ${kcal} kcal · proteína ${p} g · carbohidratos ${c} g · grasas ${f} g`,
+    within: 'Dentro del margen de tu objetivo (±10 % en energía y ±15 % por macro).',
+    outside: (names: string) =>
+      `Con estos alimentos no se alcanza el objetivo en: ${names}. Podés cambiar cantidades o agregar alimentos.`,
+    names: { energy: 'energía', protein: 'proteína', carbs: 'carbohidratos', fat: 'grasas' },
+    proteinGuide: (grams: string) =>
+      `Como guía suave, unos ${grams} g de proteína por comida. No es un límite.`,
+    mealNames: ['Desayuno', 'Almuerzo', 'Merienda', 'Cena', 'Extra'],
+    quantity: (name: string) => `Cantidad de ${name}`,
+    substitute: (name: string) => `Cambiar ${name}`,
+    substituteWith: (name: string) => `Usar ${name}`,
+    noSubstitute: 'No hay un alimento equivalente entre los tuyos.',
+    remove: (name: string) => `Quitar ${name}`,
+    confirm: 'Confirmar plan del día',
+    saved: 'Plan confirmado.',
+    savedPlan: 'Plan confirmado para este día',
+    replaceNote: 'Confirmar de nuevo reemplaza el plan de ese día.',
+    delete: 'Eliminar el plan',
+    deleted: 'Plan eliminado.',
+    errors: { generic: 'No pudimos guardar el plan. Revisá las cantidades.' },
+    shopping: {
+      title: 'Lista de compras',
+      intro: 'Suma de los planes confirmados desde el día elegido y los 6 siguientes.',
+      empty: 'Todavía no hay planes confirmados en esos días.',
+    },
+  },
   // Spec 035: adherencia. Neutral: sin rachas, rankings ni culpa; cancelar o reprogramar es normal.
   adherence: {
     title: 'Adherencia al entrenamiento',
