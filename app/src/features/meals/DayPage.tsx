@@ -80,6 +80,9 @@ function Day({ date, today }: { date: string; today: string }) {
               {es.meals.day.today}
             </Link>
           ) : null}
+          <Link to="/plan-comidas" className={linkClass}>
+            {es.mealPlan.seePage}
+          </Link>
           <label className="flex min-h-11 items-center gap-2">
             <span>{es.meals.day.pickDate}</span>
             <input
