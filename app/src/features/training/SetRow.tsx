@@ -2,8 +2,10 @@ import type { Dispatch } from 'react'
 import { es } from '../../copy/es'
 import type { MeasurementType } from '../exercises/exerciseLists'
 import type { EditorAction } from './sessionEditorState'
-import type { SetInput } from './schema'
+import type { SetErrorKey, SetInput } from './schema'
 import { setFields, type SetField } from './trainingText'
+import { SetEffortPicker } from './SetEffortPicker'
+import { useEffortScale } from './useEffortScale'
 
 const t = es.training
 const e = t.editor
@@ -23,7 +25,9 @@ interface SetRowProps {
   index: number
   count: number
   input: SetInput
-  errors?: Partial<Record<SetField, string>>
+  errors?: Partial<Record<SetErrorKey, string>>
+  /** Último esfuerzo cargado en el ejercicio, para repetirlo con un toque. */
+  lastEffort?: string
   dispatch: Dispatch<EditorAction>
 }
 
@@ -35,9 +39,11 @@ export function SetRow({
   count,
   input,
   errors = {},
+  lastEffort,
   dispatch,
 }: SetRowProps) {
   const number = index + 1
+  const scale = useEffortScale()
   return (
     <li className="flex flex-col gap-2 border-b border-line/25 py-3 last:border-b-0">
       <div className="flex items-center justify-between gap-2">
@@ -112,6 +118,19 @@ export function SetRow({
           )
         })}
       </div>
+      <SetEffortPicker
+        number={number}
+        scale={scale}
+        effort={input.effort}
+        note={input.note}
+        lastEffort={lastEffort}
+        error={errors.effort_rpe}
+        noteError={errors.note}
+        onEffort={(value) =>
+          dispatch({ type: 'editSet', exerciseId, index, field: 'effort', value })
+        }
+        onNote={(value) => dispatch({ type: 'editSet', exerciseId, index, field: 'note', value })}
+      />
     </li>
   )
 }

@@ -4,6 +4,7 @@ import type { Food } from '../foods/api'
 import type { ReferenceBasis } from '../foods/nutrition'
 import type { Meal } from './meals'
 import { PHOTO_URL_SECONDS, PhotoRequestError } from './photo'
+import type { OriginalEstimate } from './estimateScale'
 import type { QuantityInput } from './schema'
 
 export type EntryOrigin = 'catalog' | 'own' | 'manual' | 'estimated'
@@ -41,6 +42,8 @@ export interface MealEntry {
   saturated_fat_g: number | null
   fiber_g: number | null
   sodium_mg: number | null
+  /** La estimación de la IA tal como se confirmó; solo en ítems estimados confirmados desde la spec 026. */
+  original_estimate?: OriginalEstimate | null
   created_at: string
 }
 
@@ -105,7 +108,7 @@ const ENTRY_COLUMNS = `
   per100_energy_kcal, per100_protein_g, per100_carbs_g, per100_sugars_g, per100_fat_g,
   per100_saturated_fat_g, per100_fiber_g, per100_sodium_mg,
   quantity, portion_name, portion_quantity, portion_count, quantity_text,
-  energy_kcal, protein_g, carbs_g, sugars_g, fat_g, saturated_fat_g, fiber_g, sodium_mg, created_at
+  energy_kcal, protein_g, carbs_g, sugars_g, fat_g, saturated_fat_g, fiber_g, sodium_mg, original_estimate, created_at
 `
 
 /** Los ítems de un día, en el orden en que se registraron. RLS deja solo los propios. */

@@ -11,6 +11,8 @@ import { fetchSession, saveWorkout, type PlanItem, type WorkoutSession } from '.
 import { ExercisePickerPanel } from './ExercisePickerPanel'
 import { PlanSection, PlanTag } from './PlanVsDone'
 import { LastTime } from './LastTime'
+import { SuggestionCard } from './progression/SuggestionCard'
+import { SessionChecks } from './recovery/SessionChecks'
 import { SessionEditor } from './SessionEditor'
 import { draftFromSession } from './sessionEditorState'
 import { SessionHeader, SessionSummaryView } from './SessionSummaryView'
@@ -116,6 +118,8 @@ function SessionEditorView({
 
       {finishError ? <ErrorState message={e.finishFailed} /> : null}
 
+      <SessionChecks session={session} />
+
       <SessionEditor
         draft={editor.draft}
         dispatch={editor.dispatch}
@@ -134,10 +138,18 @@ function SessionEditorView({
           />
         }
         renderExtra={(exerciseId) => {
-          const catalogId = editor.draft.exercises.find((x) => x.id === exerciseId)?.exercise_id
+          const draftExercise = editor.draft.exercises.find((x) => x.id === exerciseId)
+          const catalogId = draftExercise?.exercise_id
           return (
             <>
               <PlanTag plan={plan} draft={editor.draft} exerciseId={exerciseId} />
+              {catalogId && draftExercise ? (
+                <SuggestionCard
+                  exerciseId={catalogId}
+                  measurementType={draftExercise.measurement_type}
+                  sessionId={session.id}
+                />
+              ) : null}
               {catalogId ? <LastTime exerciseId={catalogId} sessionId={session.id} /> : null}
             </>
           )
