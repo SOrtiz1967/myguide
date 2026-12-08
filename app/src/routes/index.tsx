@@ -16,6 +16,7 @@ import { ActivitySummaryPage } from '../features/training/progress/ActivitySumma
 import { VolumePage } from '../features/training/volume/VolumePage'
 import { StagnationPage } from '../features/training/stagnation/StagnationPage'
 import { RecoveryPage } from '../features/training/recovery/RecoveryPage'
+import { AdherencePage } from '../features/training/adherence/AdherencePage'
 import { ExerciseProgressPage } from '../features/training/progress/ExerciseProgressPage'
 import { AthleteProfilePage } from '../features/athlete/AthleteProfilePage'
 import { SupplementsPage } from '../features/supplements/SupplementsPage'
@@ -101,6 +102,7 @@ export const routes: RouteObject[] = [
               { path: '/entrenamiento/volumen', element: <VolumePage /> },
               { path: '/entrenamiento/estancamiento', element: <StagnationPage /> },
               { path: '/entrenamiento/recuperacion', element: <RecoveryPage /> },
+              { path: '/entrenamiento/adherencia', element: <AdherencePage /> },
               { path: '/entrenamiento/rutinas', element: <RoutinesPage /> },
               { path: '/entrenamiento/rutinas/nueva', element: <RoutineFormPage /> },
               { path: '/entrenamiento/rutinas/:id', element: <RoutineDetailPage /> },

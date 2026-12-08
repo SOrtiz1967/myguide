@@ -1995,6 +1995,41 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 035: adherencia. Neutral: sin rachas, rankings ni culpa; cancelar o reprogramar es normal.
+  adherence: {
+    title: 'Adherencia al entrenamiento',
+    intro: 'Lo que planificaste y lo que hiciste, semana por semana.',
+    back: 'Volver al entrenamiento',
+    seePage: 'Adherencia',
+    periodLabel: 'Período',
+    period: (weeks: number) => `${weeks} semanas`,
+    loadError: 'No pudimos cargar la adherencia.',
+    offline: 'No hay conexión. No pudimos cargar la adherencia.',
+    fewData:
+      'Pocos datos: hacen falta al menos 3 semanas cerradas con plan o sesiones para resumir.',
+    noPlan: 'No hay un plan con qué comparar en este período: se muestra solo la frecuencia real.',
+    percent: (value: string, done: number, planned: number, weeks: number) =>
+      `${value} · ${done} de ${planned} sesiones planificadas en ${weeks} semanas cerradas`,
+    over: 'Hiciste más sesiones de las planificadas.',
+    sets: (done: number, planned: number) => `${done} series realizadas de ${planned} planificadas`,
+    frequency: (value: string) => `Frecuencia real: ${value} sesiones por semana`,
+    extra: (count: number) =>
+      `${count} ${count === 1 ? 'sesión sin plan' : 'sesiones sin plan'}: cuentan en la frecuencia, no en el porcentaje`,
+    cancelled: (count: number) => `${count} canceladas: no cuentan en el total`,
+    met: (met: number, total: number) => `${met} de ${total} semanas cumplidas`,
+    metRule:
+      'Una semana se cuenta como cumplida con 80 % o más de lo planificado, o con al menos 2 sesiones de fuerza (la OMS recomienda ese mínimo). El 80 % es una convención nuestra, no un umbral científico.',
+    rules:
+      'Cómo se cuenta: planificado son los días con rutina del plan vigente en cada fecha (más las sesiones agendadas pendientes); cancelar saca ese día del total; realizado son las sesiones completadas con plan, aunque se hayan hecho otro día de la semana; los días en pausa no cuentan. Cambiar el plan no cambia semanas pasadas.',
+    pauses: 'Marcar pausas',
+    weeks: 'Semana por semana',
+    week: (from: string) => `Semana del ${from}`,
+    current: ' (en curso, no entra en el resumen)',
+    row: (done: number, planned: number) => `${done} de ${planned}`,
+    rowNoPlan: (done: number) => `${done} sesiones, sin plan`,
+    paused: 'En pausa',
+    noPlanVersion: 'Sin plan semanal registrado',
+  },
   // Spec 034: recuperación y fatiga. Datos de salud personales: opcionales, sin diagnóstico ni lenguaje causal.
   recovery: {
     title: 'Cómo llegaste y cómo saliste',

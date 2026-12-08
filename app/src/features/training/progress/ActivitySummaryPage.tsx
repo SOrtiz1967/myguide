@@ -38,6 +38,9 @@ export function ActivitySummaryPage() {
       <div>
         <Link to="/entrenamiento/volumen" className="btn-secondary">
           {es.volume.seeVolume}
+        </Link>{' '}
+        <Link to="/entrenamiento/adherencia" className="btn-secondary">
+          {es.adherence.seePage}
         </Link>
       </div>
 
