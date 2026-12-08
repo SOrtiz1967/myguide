@@ -20,6 +20,8 @@ export interface SetData {
   weight_kg?: number
   duration_s?: number
   distance_km?: number
+  /** Esfuerzo de la serie en RPE (spec 029); falta si no se indicó. */
+  effort_rpe?: number
 }
 
 /** Las medidas de cada tipo de medición, en el orden en que se ofrecen (la primera es la inicial). */

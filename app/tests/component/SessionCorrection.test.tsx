@@ -19,6 +19,9 @@ vi.mock('../../src/features/training/api', async (importOriginal) => ({
   saveWorkout: vi.fn(),
   deleteSession: vi.fn(),
 }))
+vi.mock('../../src/features/training/records/NewRecordBanner', () => ({
+  NewRecordBanner: () => null,
+}))
 vi.mock('../../src/features/auth/useAuth', () => ({
   useAuth: () => ({ session: { user: { id: 'u1' } } }),
 }))

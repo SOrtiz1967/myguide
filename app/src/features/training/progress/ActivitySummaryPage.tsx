@@ -35,6 +35,14 @@ export function ActivitySummaryPage() {
         </Link>
       </div>
       <PageHeader title={copy.title} subtitle={copy.intro} />
+      <div>
+        <Link to="/entrenamiento/volumen" className="btn-secondary">
+          {es.volume.seeVolume}
+        </Link>{' '}
+        <Link to="/entrenamiento/adherencia" className="btn-secondary">
+          {es.adherence.seePage}
+        </Link>
+      </div>
 
       <div className="flex flex-col gap-3">
         <div role="group" aria-label={copy.periodLabel} className="flex flex-wrap gap-2">

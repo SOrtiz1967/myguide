@@ -1,4 +1,5 @@
 import type { Experience, GoalType, JobActivity, Profile } from '../profile/api'
+import { macroTargets, type MacroRange } from './macros'
 
 // Cálculo del objetivo calórico (spec 015). Puro y determinista: la misma entrada da siempre el mismo
 // resultado. Es una estimación aproximada con un método documentado en research_notes (Principio V).
@@ -36,6 +37,10 @@ export interface PlanResult {
   high: number
   proteinMinG: number
   proteinMaxG: number
+  /** Rangos de macros de la spec 027; `null` para menores de 18 años. La energía no cambia. */
+  proteinRangeG: MacroRange | null
+  fatRangeG: MacroRange | null
+  carbsRangeG: MacroRange | null
   bmi: number
   notes: PlanNote[]
 }
@@ -118,7 +123,7 @@ export function computePlan(input: PlanInput): PlanResult {
   if (ageYears > OLDER_AGE) notes.push('older')
 
   const protein = input.goal === 'muscle_gain' ? { min: 1.6, max: 2.2 } : { min: 1.8, max: 2.4 }
-  return {
+  const result: PlanResult = {
     rmr: Math.round(rmr),
     baseFactor,
     baseKcal: Math.round(baseKcal),
@@ -130,9 +135,19 @@ export function computePlan(input: PlanInput): PlanResult {
     high: round10(target * 1.1),
     proteinMinG: Math.round((protein.min * weightKg) / 5) * 5,
     proteinMaxG: Math.round((protein.max * weightKg) / 5) * 5,
+    proteinRangeG: null,
+    fatRangeG: null,
+    carbsRangeG: null,
     bmi: Math.round(bmi * 10) / 10,
     notes,
   }
+  const macros = macroTargets(input, result)
+  if (macros) {
+    result.proteinRangeG = { minG: macros.protein.minG, maxG: macros.protein.maxG }
+    result.fatRangeG = { minG: macros.fat.minG, maxG: macros.fat.maxG }
+    result.carbsRangeG = macros.carbs
+  }
+  return result
 }
 
 export type MissingField =

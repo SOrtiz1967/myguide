@@ -8,6 +8,11 @@ import { es } from '../../src/copy/es'
 import { fetchExerciseHistory, type HistoryEntry } from '../../src/features/training/api'
 import { ExerciseHistoryPage } from '../../src/features/training/ExerciseHistoryPage'
 
+// La sugerencia de progresión (spec 030) tiene sus propias pruebas.
+vi.mock('../../src/features/training/progression/SuggestionCard', () => ({
+  SuggestionCard: () => null,
+}))
+
 vi.mock('../../src/features/training/api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../src/features/training/api')>()),
   fetchExerciseHistory: vi.fn(),
