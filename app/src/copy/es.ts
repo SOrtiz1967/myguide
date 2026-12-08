@@ -275,6 +275,81 @@ export const es = {
       same: 'Es igual a tu mantenimiento.',
     },
     protein: (min: number, max: number) => `Proteína sugerida: ${min} a ${max} g al día.`,
+    macros: {
+      title: 'Macros diarios sugeridos',
+      intro:
+        'Rangos orientativos para repartir tu objetivo calórico. No son metas exactas: sirven de referencia y no hay fallos por quedar fuera.',
+      protein: (min: number, max: number) => `Proteína: ${min} a ${max} g`,
+      fat: (min: number, max: number) => `Grasas: ${min} a ${max} g`,
+      carbs: (min: number, max: number) => `Carbohidratos: ${min} a ${max} g`,
+      perKg: (min: string, max: string) => `(${min} a ${max} g por kilo)`,
+      extended: (grams: number) =>
+        `Si estás en déficit y entrenas, algunas personas llegan hasta ${grams} g (2,4 g por kilo). Es una opción, no una recomendación.`,
+      energyBasis: (kcal: number) =>
+        `Repartidos sobre ${kcal.toLocaleString('es-ES', { useGrouping: 'always' })} kcal por día.`,
+      sources:
+        'Proteína: rango de 1,4 a 2,0 g por kilo con respaldo de revisiones, y hasta 2,2 g por kilo como tope habitual. Grasas: 0,6 a 1,0 g por kilo, entre el 20 % y el 35 % de la energía. Carbohidratos: el resto de la energía.',
+      renal:
+        'Si tienes una enfermedad renal, consulta con un profesional de la salud antes de ajustar la proteína.',
+      notes: {
+        energyPriority:
+          'Con este objetivo de energía los rangos de proteína y grasas no dejan lugar para carbohidratos: se prioriza la energía. Conviene revisarlo con un profesional.',
+        lowBmi:
+          'Con tu peso y altura no proponemos un déficit; los rangos parten de tu mantenimiento.',
+        floor: 'Para cuidar tu energía no proponemos menos que el piso de seguridad.',
+        older:
+          'A partir de los 65 años conviene no bajar de 1,0 a 1,2 g de proteína por kilo; consúltalo con un profesional.',
+      } as Record<string, string>,
+      adultsOnly: 'Los macros sugeridos son solo para personas de 18 años o más.',
+      method: {
+        summary: 'De dónde salen estos rangos',
+        inputs: (weight: string, goal: string, date: string) =>
+          `Datos usados: peso ${weight} kg, objetivo ${goal}, fecha ${date}.`,
+      },
+      confirm: 'Usar estos rangos',
+      saving: 'Guardando…',
+      saved: 'Rangos guardados. Rigen desde hoy.',
+      notSaved: 'No se guardó.',
+      remove: 'Quitar mis rangos',
+      removed: 'Rangos quitados. Tu objetivo calórico no cambia.',
+      current: 'Tus rangos actuales',
+      none: 'Todavía no definiste rangos de macros.',
+      errors: {
+        generic: 'No pudimos guardar los rangos.',
+        out_of_range: 'Alguno de los valores está fuera de lo permitido.',
+        range_inverted: 'El mínimo no puede superar al máximo.',
+        incomplete: 'Completa todos los rangos.',
+        request_required: 'No pudimos guardar los rangos.',
+        invalid_value: 'No pudimos guardar los rangos.',
+      } as Record<string, string>,
+      review: {
+        title: 'Revisar con tus datos',
+        intro:
+          'Compara la tendencia de tu peso con lo esperado para tu objetivo. Usa promedios de 7 días, no pesajes sueltos.',
+        loading: 'Revisando…',
+        loadError: 'No pudimos cargar tus datos para la revisión.',
+        insufficient: 'Sin información suficiente para revisar todavía.',
+        needs: {
+          weeks: 'Hacen falta unas 6 semanas de registros de peso.',
+          weighIns: 'Hacen falta al menos 8 pesajes en ese período.',
+          foodDays: 'Hace falta comida registrada en al menos el 70 % de los días.',
+          edges: 'Hacen falta pesajes al inicio y al final del período.',
+        } as Record<string, string>,
+        coherent: 'Tu peso se movió de acuerdo con lo esperado para tu objetivo.',
+        suggestReview:
+          'Tu peso se movió distinto de lo esperado para tu objetivo. Puedes revisar la propuesta con tus datos actuales.',
+        evidence: (weeks: string, weighIns: number, foodDays: number, windowDays: number) =>
+          `Período: ${weeks} semanas · ${weighIns} pesajes · comida registrada en ${foodDays} de ${windowDays} días.`,
+        trend: (start: string, end: string, weekly: string) =>
+          `Promedio de 7 días: de ${start} kg a ${end} kg (${weekly} % por semana).`,
+        expected: (min: string, max: string) =>
+          `Esperado para tu objetivo: entre ${min} % y ${max} % por semana.`,
+        stableNote:
+          '«Peso estable» significa que el promedio de 7 días varía menos de ±0,5 %. Es un criterio de la app, no un umbral de un estudio.',
+        open: 'Abrir la propuesta con mis datos actuales',
+        nothingChanges: 'Nada cambia hasta que confirmes una propuesta.',
+      },
+    },
     accuracy:
       'Es una estimación aproximada: puede variar entre personas y con el tiempo. Revísala con tus registros; no se ajusta sola.',
     basis: {
@@ -449,6 +524,157 @@ export const es = {
       every_n_invalid: 'Escribe un número de días entre 2 y 30.',
       weekdays_invalid: 'Elige al menos un día de la semana.',
       not_found: 'Ese recordatorio todavía no está configurado.',
+    },
+  },
+
+  athlete: {
+    link: 'Perfil de atleta',
+    title: 'Perfil de atleta',
+    intro:
+      'Cuéntanos tu contexto deportivo para que MyGuide adapte sus sugerencias. Todo es opcional: puedes dejar cualquier bloque vacío y volver cuando quieras.',
+    loading: 'Cargando tu perfil de atleta…',
+    loadError: 'No pudimos cargar tu perfil de atleta.',
+    fromProfile: {
+      title: 'Lo que ya tenemos de tu perfil',
+      hint: 'Estos datos no se piden de nuevo: se editan en tu perfil.',
+      edit: 'Editar en el perfil',
+    },
+    goals: {
+      title: 'Objetivos',
+      hint: 'Elige hasta 3 y ordénalos: el primero es el principal. Se usan para adaptar sugerencias; no cambian tu objetivo calórico por sí solos.',
+      kinds: {
+        hypertrophy: 'Hipertrofia',
+        strength: 'Fuerza',
+        gradual_fat_loss: 'Pérdida gradual de grasa',
+        maintenance: 'Mantenimiento',
+        recomposition: 'Recomposición',
+        performance: 'Rendimiento deportivo',
+        fitness: 'Condición física',
+        custom: 'Otro objetivo',
+      },
+      customLabel: 'Describe tu objetivo (máx. 60 caracteres)',
+      add: 'Agregar objetivo',
+      remove: 'Quitar',
+      moveUp: 'Subir',
+      moveDown: 'Bajar',
+      principal: 'Principal',
+      priority: (n: number) => `Prioridad ${n}`,
+      applyToProfile: (profileGoal: string) =>
+        `Usar «${profileGoal}» también como objetivo de tu perfil (el que usa el cálculo de calorías)`,
+      effectiveFrom: 'Rige desde',
+      effectiveFromHint:
+        'Si lo dejas vacío, rige desde hoy. No puede ser anterior al cambio anterior.',
+      save: 'Guardar objetivos',
+      saved: 'Objetivos guardados',
+      reviewCalories: 'Revisar mi objetivo calórico',
+      history: 'Historial de objetivos',
+    },
+    availability: {
+      title: 'Disponibilidad',
+      hint: 'Es orientativa: ninguna función te la exige.',
+      days: 'Días por semana',
+      minutes: 'Duración por sesión (minutos)',
+      usualTime: 'Horario habitual',
+      times: {
+        morning: 'Mañana',
+        afternoon: 'Tarde',
+        evening: 'Noche',
+        varies: 'Varía',
+      },
+      place: 'Lugar',
+      places: { gym: 'Gimnasio', home: 'Casa', other: 'Otro' },
+      equipment: 'Equipamiento disponible',
+      equipmentOptions: {
+        barbell: 'Barra',
+        dumbbells: 'Mancuernas',
+        machines: 'Máquinas',
+        cables: 'Poleas',
+        bodyweight: 'Peso corporal',
+        bands: 'Bandas',
+        kettlebell: 'Pesa rusa',
+        bench: 'Banco',
+        rack: 'Rack',
+        cardio: 'Cardio',
+      },
+      choose: 'Sin indicar',
+      save: 'Guardar disponibilidad',
+      saved: 'Disponibilidad guardada',
+      history: 'Historial de disponibilidad',
+      daysOption: (n: number) => (n === 1 ? '1 día' : `${n} días`),
+    },
+    preferences: {
+      title: 'Preferencias y recuperación',
+      hint: 'Son sugerencias para otras funciones, nunca restricciones.',
+      muscles: 'Músculos que quieres priorizar (hasta 5)',
+      muscleNames: {
+        abdominals: 'Abdominales',
+        abductors: 'Abductores',
+        adductors: 'Aductores',
+        biceps: 'Bíceps',
+        calves: 'Pantorrillas',
+        chest: 'Pecho',
+        forearms: 'Antebrazos',
+        glutes: 'Glúteos',
+        hamstrings: 'Isquiotibiales',
+        lats: 'Dorsales',
+        'lower back': 'Zona lumbar',
+        'middle back': 'Espalda media',
+        neck: 'Cuello',
+        quadriceps: 'Cuádriceps',
+        shoulders: 'Hombros',
+        traps: 'Trapecios',
+        triceps: 'Tríceps',
+      },
+      meals: 'Comidas por día',
+      sleep: 'Horas de sueño habituales',
+      sleepHint: 'Lo que declaras, no lo que mide un dispositivo.',
+      recovery: 'Recuperación percibida (1 a 5)',
+      recoveryOptions: {
+        1: '1 · muy baja',
+        2: '2 · baja',
+        3: '3 · media',
+        4: '4 · buena',
+        5: '5 · muy buena',
+      },
+      steps: 'Pasos diarios aproximados',
+      effortScale: 'Escala de esfuerzo',
+      effortScales: {
+        rir: 'RIR (repeticiones en reserva)',
+        rpe: 'RPE (esfuerzo percibido)',
+      },
+      itemsTitle: 'Ejercicios y alimentos',
+      kinds: {
+        exercise_favorite: 'Ejercicios favoritos',
+        exercise_avoided: 'Ejercicios que prefieres evitar',
+        food_avoided: 'Alimentos que evitas',
+      },
+      searchExercise: 'Buscar un ejercicio',
+      searchFood: 'Buscar un alimento',
+      searchEmpty: 'Sin coincidencias.',
+      searchMin: 'Escribe al menos 2 letras.',
+      add: 'Agregar',
+      removeItem: (name: string) => `Quitar ${name}`,
+      save: 'Guardar preferencias',
+      saved: 'Preferencias guardadas',
+      choose: 'Sin indicar',
+    },
+    errors: {
+      generic: 'No pudimos guardar. Revisa los datos e inténtalo de nuevo.',
+      count: 'Elige entre 1 y 3 objetivos.',
+      priority: 'La prioridad debe ser 1, 2 o 3.',
+      priority_repeated: 'Dos objetivos tienen la misma prioridad. Ordénalos.',
+      kind_repeated: 'Elegiste el mismo objetivo dos veces.',
+      kind: 'Ese objetivo no existe.',
+      label: 'Describe tu objetivo con 1 a 60 caracteres.',
+      label_not_allowed: 'Solo el objetivo «Otro» lleva un texto.',
+      before_last: 'La fecha no puede ser anterior a tu último cambio.',
+      too_far: 'La fecha es demasiado lejana.',
+      out_of_range: 'Uno de los valores está fuera del rango permitido.',
+      invalid_value: 'Uno de los valores no es válido.',
+      too_many: 'Elegiste más opciones de las permitidas.',
+      conflict: 'Un ejercicio no puede ser favorito y evitado a la vez.',
+      item: 'Uno de los ejercicios o alimentos ya no está disponible.',
+      incompleteGoal: 'Elige un tipo para cada objetivo.',
     },
   },
 
@@ -1193,7 +1419,7 @@ export const es = {
       back: 'Volver a Entrenamiento',
       note: 'Nota',
       noExercises: 'No se anotaron ejercicios.',
-      effort: 'Esfuerzo percibido',
+      effort: 'Esfuerzo del ejercicio',
       planTitle: 'Plan',
       doneTitle: 'Realizado',
       planItem: (name: string, sets: number) =>
@@ -1233,7 +1459,7 @@ export const es = {
       moveExerciseDown: (name: string) => `Bajar ${name}`,
       exerciseNote: 'Nota del ejercicio',
       sessionNote: 'Nota de la sesión',
-      effortOfExercise: (name: string) => `Esfuerzo percibido de ${name}`,
+      effortOfExercise: (name: string) => `Esfuerzo del ejercicio: ${name}`,
       effortLowest: 'muy suave',
       effortHighest: 'el máximo esfuerzo',
       restored: 'Recuperamos lo que estabas escribiendo en este dispositivo.',
@@ -1417,6 +1643,97 @@ export const es = {
       weight: 'El peso va de 0 a 999,9 kg.',
       duration: 'El tiempo va de 0:01 a 24:00:00. Escríbelo como mm:ss, por ejemplo 1:30.',
       distance: 'La distancia es mayor que 0 y llega hasta 999,9 km.',
+      effort: 'El esfuerzo va de RPE 1 a 10, en pasos de 0,5.',
+      setNote: 'La nota de la serie admite hasta 200 caracteres.',
+    },
+    // Esfuerzo y nota por serie (spec 029).
+    // Sugerencia de progresión por ejercicio (spec 030).
+    progression: {
+      title: 'Sugerencia para este ejercicio',
+      intro:
+        'Es una sugerencia calculada con tus últimas sesiones. Puedes seguirla, cambiarla o ignorarla.',
+      insufficient:
+        'Sin información suficiente: hacen falta al menos 2 sesiones de este ejercicio en las últimas 8 semanas.',
+      off: 'Las sugerencias están desactivadas para este ejercicio.',
+      raise: (weight: string, reps: number) =>
+        `Puedes intentar ${weight} kg y volver a ${reps} repeticiones.`,
+      raiseReps: (weight: string, reps: number) =>
+        `Puedes intentar ${weight} kg para llegar a ${reps} repeticiones en alguna serie.`,
+      maintainBody: (reps: number) =>
+        `Puedes intentar llegar a ${reps} repeticiones en alguna serie.`,
+      effortHigh: (weight: string) =>
+        `Puedes mantener ${weight} kg: el esfuerzo de la última vez fue muy alto para subir la carga.`,
+      belowMinOnce: (weight: string, reps: number) =>
+        `Puedes mantener ${weight} kg y buscar ${reps} repeticiones. Una sola sesión no cambia la carga.`,
+      belowMinTwice: (weight: string, alt: string) =>
+        `Dos sesiones seguidas quedaron bajo el mínimo. Puedes probar ${weight} kg (o ${alt} kg si prefieres una baja mayor).`,
+      rangeTop: (reps: number) =>
+        `Llegaste a ${reps} repeticiones en todas las series. Puedes probar una variante más difícil o sumar carga.`,
+      beat: (value: string) => `Puedes intentar superar tu mejor valor anterior: ${value}.`,
+      why: 'Por qué',
+      whyIntro: 'Sesiones usadas, de la más reciente a la más vieja:',
+      rule: {
+        raise:
+          'En las dos últimas sesiones usaste el mismo peso y llegaste al máximo del rango en todas las series.',
+        more_reps: 'Todavía hay repeticiones por ganar dentro del rango antes de subir el peso.',
+        effort_high:
+          'El esfuerzo promedio de la última sesión fue de RPE 9,5 o más: no se sugiere subir la carga.',
+        below_min_once:
+          'En la última sesión no llegaste al mínimo del rango. Una sola sesión no baja la carga.',
+        below_min_twice: 'En las dos últimas sesiones no llegaste al mínimo del rango.',
+        range_top_bodyweight: 'Con peso corporal no hay incremento de carga definido.',
+        beat_previous: 'En duración y distancia solo se compara con el valor anterior.',
+      } as Record<string, string>,
+      noEffort: 'Sin esfuerzo registrado: la sugerencia usa solo el rendimiento.',
+      criterion:
+        'Es una convención de entrenamiento, no un resultado de un estudio. Puedes cambiarla.',
+      ignore: 'Ignorar',
+      changeCriterion: 'Cambiar el criterio',
+      settings: {
+        title: 'Criterio de progresión',
+        repMin: 'Repeticiones mínimas',
+        repMax: 'Repeticiones máximas',
+        increment: 'Incremento de carga (kg)',
+        incrementHint: 'Con 0 se progresa por repeticiones, sin subir el peso.',
+        enabled: 'Mostrar sugerencias para este ejercicio',
+        save: 'Guardar criterio',
+        saving: 'Guardando…',
+        saved: 'Criterio guardado',
+        reset: 'Usar los valores por defecto',
+      },
+      errors: {
+        generic: 'No pudimos guardar el criterio.',
+        out_of_range: 'Alguno de los valores está fuera de lo permitido.',
+        range_inverted: 'El mínimo debe ser menor que el máximo.',
+        not_found: 'No encontramos ese ejercicio.',
+        request_required: 'No pudimos guardar el criterio.',
+        required: 'No pudimos guardar el criterio.',
+      } as Record<string, string>,
+      validation: {
+        reps: 'Las repeticiones van de 1 a 50, enteras.',
+        range: 'El mínimo debe ser menor que el máximo.',
+        increment: 'El incremento va de 0 a 20 kg, en pasos de 0,25.',
+      },
+    },
+    setEffort: {
+      button: 'Esfuerzo',
+      open: (number: number) => `Esfuerzo y nota de la serie ${number}`,
+      title: 'Esfuerzo de la serie',
+      current: (value: string) => `Esfuerzo: ${value}`,
+      none: 'Sin dato',
+      noEffort: 'Sin indicar',
+      mainRange: 'Rango habitual',
+      lightRange: 'Más lejos del fallo (aproximado)',
+      repeat: (value: string) => `Repetir ${value}`,
+      note: 'Nota de la serie',
+      noteHint: 'Opcional, hasta 200 caracteres.',
+      help: 'El esfuerzo percibido tiene un margen de error de alrededor de ±1 repetición. Llegar al fallo no es necesario: anota lo que sentiste.',
+      equivalence: 'RIR = 10 − RPE',
+      effortMissing: 'esfuerzo: sin dato',
+      perSetColumn: 'Esfuerzo por serie',
+      perSetRange: (from: string, to: string) => `${from} a ${to}`,
+      invalid: 'El esfuerzo va de RPE 1 a 10, en pasos de 0,5.',
+      noteTooLong: 'La nota de la serie admite hasta 200 caracteres.',
     },
     effort: {
       label: 'Esfuerzo percibido',
@@ -1678,6 +1995,433 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 028: plan de comidas. Es una propuesta editable: no es una dieta médica ni compensa nada del día anterior.
+  mealPlan: {
+    title: 'Plan de comidas',
+    intro:
+      'Una propuesta para un día armada con tus alimentos y tu objetivo. Podés cambiar todo; lo planificado no es lo que comiste.',
+    back: 'Volver a comidas',
+    seePage: 'Plan de comidas',
+    date: 'Día',
+    meals: 'Comidas del día',
+    mealsOption: (n: number) => `${n} comidas`,
+    dayType: 'Tipo de día',
+    dayTypes: { rest: 'Descanso', training: 'Entrenamiento' },
+    dayTypeNote: 'Se toma del plan semanal de entrenamiento y lo podés cambiar.',
+    vary: 'Sumar 5 % de energía en días de entrenamiento (opcional)',
+    varyNote:
+      'Es una opción para organizarte, sin respaldo científico directo. Mantiene tu promedio semanal: la diferencia sale solo de carbohidratos.',
+    needGoal: 'Para armar un plan necesitás un objetivo calórico y de macros.',
+    goToGoal: 'Definir mi objetivo',
+    needFoods:
+      'Faltan alimentos para armar la propuesta: hacen falta al menos uno rico en proteína y uno rico en carbohidratos entre tus alimentos propios o los que registraste.',
+    goToFoods: 'Ver alimentos',
+    loadError: 'No pudimos cargar el plan de comidas.',
+    generate: 'Armar propuesta',
+    target: (kcal: string, p: string, c: string, f: string) =>
+      `Objetivo del día: ${kcal} kcal · proteína ${p} g · carbohidratos ${c} g · grasas ${f} g`,
+    total: (kcal: string, p: string, c: string, f: string) =>
+      `Propuesta: ${kcal} kcal · proteína ${p} g · carbohidratos ${c} g · grasas ${f} g`,
+    within: 'Dentro del margen de tu objetivo (±10 % en energía y ±15 % por macro).',
+    outside: (names: string) =>
+      `Con estos alimentos no se alcanza el objetivo en: ${names}. Podés cambiar cantidades o agregar alimentos.`,
+    names: { energy: 'energía', protein: 'proteína', carbs: 'carbohidratos', fat: 'grasas' },
+    proteinGuide: (grams: string) =>
+      `Como guía suave, unos ${grams} g de proteína por comida. No es un límite.`,
+    mealNames: ['Desayuno', 'Almuerzo', 'Merienda', 'Cena', 'Extra'],
+    quantity: (name: string) => `Cantidad de ${name}`,
+    substitute: (name: string) => `Cambiar ${name}`,
+    substituteWith: (name: string) => `Usar ${name}`,
+    noSubstitute: 'No hay un alimento equivalente entre los tuyos.',
+    remove: (name: string) => `Quitar ${name}`,
+    confirm: 'Confirmar plan del día',
+    saved: 'Plan confirmado.',
+    savedPlan: 'Plan confirmado para este día',
+    replaceNote: 'Confirmar de nuevo reemplaza el plan de ese día.',
+    delete: 'Eliminar el plan',
+    deleted: 'Plan eliminado.',
+    errors: { generic: 'No pudimos guardar el plan. Revisá las cantidades.' },
+    shopping: {
+      title: 'Lista de compras',
+      intro: 'Suma de los planes confirmados desde el día elegido y los 6 siguientes.',
+      empty: 'Todavía no hay planes confirmados en esos días.',
+    },
+  },
+  // Spec 035: adherencia. Neutral: sin rachas, rankings ni culpa; cancelar o reprogramar es normal.
+  adherence: {
+    title: 'Adherencia al entrenamiento',
+    intro: 'Lo que planificaste y lo que hiciste, semana por semana.',
+    back: 'Volver al entrenamiento',
+    seePage: 'Adherencia',
+    periodLabel: 'Período',
+    period: (weeks: number) => `${weeks} semanas`,
+    loadError: 'No pudimos cargar la adherencia.',
+    offline: 'No hay conexión. No pudimos cargar la adherencia.',
+    fewData:
+      'Pocos datos: hacen falta al menos 3 semanas cerradas con plan o sesiones para resumir.',
+    noPlan: 'No hay un plan con qué comparar en este período: se muestra solo la frecuencia real.',
+    percent: (value: string, done: number, planned: number, weeks: number) =>
+      `${value} · ${done} de ${planned} sesiones planificadas en ${weeks} semanas cerradas`,
+    over: 'Hiciste más sesiones de las planificadas.',
+    sets: (done: number, planned: number) => `${done} series realizadas de ${planned} planificadas`,
+    frequency: (value: string) => `Frecuencia real: ${value} sesiones por semana`,
+    extra: (count: number) =>
+      `${count} ${count === 1 ? 'sesión sin plan' : 'sesiones sin plan'}: cuentan en la frecuencia, no en el porcentaje`,
+    cancelled: (count: number) => `${count} canceladas: no cuentan en el total`,
+    met: (met: number, total: number) => `${met} de ${total} semanas cumplidas`,
+    metRule:
+      'Una semana se cuenta como cumplida con 80 % o más de lo planificado, o con al menos 2 sesiones de fuerza (la OMS recomienda ese mínimo). El 80 % es una convención nuestra, no un umbral científico.',
+    rules:
+      'Cómo se cuenta: planificado son los días con rutina del plan vigente en cada fecha (más las sesiones agendadas pendientes); cancelar saca ese día del total; realizado son las sesiones completadas con plan, aunque se hayan hecho otro día de la semana; los días en pausa no cuentan. Cambiar el plan no cambia semanas pasadas.',
+    pauses: 'Marcar pausas',
+    weeks: 'Semana por semana',
+    week: (from: string) => `Semana del ${from}`,
+    current: ' (en curso, no entra en el resumen)',
+    row: (done: number, planned: number) => `${done} de ${planned}`,
+    rowNoPlan: (done: number) => `${done} sesiones, sin plan`,
+    paused: 'En pausa',
+    noPlanVersion: 'Sin plan semanal registrado',
+  },
+  // Spec 034: recuperación y fatiga. Datos de salud personales: opcionales, sin diagnóstico ni lenguaje causal.
+  recovery: {
+    title: 'Cómo llegaste y cómo saliste',
+    intro:
+      'Todo es opcional. Sirve para mirar tus sesiones con más contexto; no cambia tu plan ni te impide entrenar.',
+    pre: {
+      title: 'Antes de entrenar',
+      sleep: 'Sueño de anoche',
+      energy: 'Energía',
+      fatigue: 'Fatiga',
+      stress: 'Estrés',
+      aches: 'Molestias',
+      achesHint: 'Es una nota personal: no se interpreta.',
+      note: 'Nota (opcional)',
+      save: 'Guardar chequeo previo',
+    },
+    post: {
+      title: 'Después de entrenar',
+      performance: 'Rendimiento percibido',
+      difficulty: 'Dificultad',
+      completed: 'Hice lo que quería hacer',
+      completedYes: 'Sí',
+      completedNo: 'No',
+      note: 'Nota (opcional)',
+      save: 'Guardar chequeo posterior',
+    },
+    scales: {
+      level: ['muy baja', 'baja', 'media', 'alta', 'muy alta'],
+      sleep: ['muy malo', 'malo', 'regular', 'bueno', 'muy bueno'],
+      performance: ['muy bajo', 'bajo', 'medio', 'alto', 'muy alto'],
+      difficulty: ['muy fácil', 'fácil', 'media', 'difícil', 'muy difícil'],
+    },
+    scaleGroup: (label: string) => `${label}: de 1 a 5`,
+    scaleOption: (label: string, value: number, text: string) => `${label}: ${value}, ${text}`,
+    clearHint: 'Tocá de nuevo la opción elegida para quitarla.',
+    aches: {
+      neck: 'Cuello',
+      shoulders: 'Hombros',
+      elbows: 'Codos',
+      wrists: 'Muñecas',
+      upper_back: 'Espalda alta',
+      lower_back: 'Espalda baja',
+      hips: 'Caderas',
+      knees: 'Rodillas',
+      ankles: 'Tobillos',
+      other: 'Otra zona',
+    },
+    saved: 'Chequeo guardado.',
+    clear: 'Quitar lo cargado',
+    cleared: 'Chequeo quitado.',
+    loadError: 'No pudimos cargar el chequeo.',
+    errors: {
+      generic: 'No pudimos guardar el chequeo. Revisá los datos.',
+      too_long: 'Las notas admiten hasta 200 caracteres.',
+      too_many: 'Podés indicar hasta 5 zonas.',
+      out_of_range: 'Elegí un valor de 1 a 5.',
+    },
+    page: {
+      title: 'Recuperación y rendimiento',
+      intro:
+        'Relaciones observadas entre cómo llegás a entrenar y cómo rendís. Son coincidencias de tus propios registros, con su período y su cantidad de datos; no explican qué influyó en qué.',
+      back: 'Volver al entrenamiento',
+      seePage: 'Recuperación',
+      loadError: 'No pudimos cargar la recuperación.',
+      offline: 'No hay conexión. No pudimos cargar la recuperación.',
+      insufficient: 'Todavía no hay información suficiente para mostrar un patrón.',
+      insufficientBody:
+        'Hacen falta al menos 8 sesiones con rendimiento comparable (ejercicios con carga y 4 sesiones previas cada uno) y 3 en cada grupo. El dato de sueño sale de lo que registraste en Actividad.',
+      criteria:
+        'Mostramos una diferencia solo si las medianas se separan 10 % o más (6 % o más con 8 sesiones por grupo), porque menos que eso es parte de la variación normal. Es un criterio nuestro, no un estándar.',
+      rangeNote:
+        'Es una estimación con rango: la comparación usa tu propio rendimiento, no un valor ideal.',
+      noTrain: 'Nada de esto bloquea ni desaconseja entrenar.',
+      factorNames: {
+        short_sleep: 'con menos de 6 horas de sueño registradas',
+        high_fatigue: 'con fatiga declarada alta',
+      },
+      pattern: (
+        sessions: number,
+        from: string,
+        to: string,
+        withCount: number,
+        factor: string,
+        direction: 'lower' | 'higher',
+        percent: string,
+        withoutCount: number,
+      ) =>
+        `Entre el ${from} y el ${to}, de ${sessions} sesiones comparables, ${withCount} fueron ${factor}. En esas el rendimiento relativo mediano fue ${percent} ${direction === 'lower' ? 'menor' : 'mayor'} que en las otras ${withoutCount}.`,
+      observed:
+        'Es una relación observada en tus registros: no indica que una cosa influya en la otra.',
+      signal: {
+        fatigue: (checks: number, days: number) =>
+          `Venís declarando fatiga alta en ${checks} chequeos seguidos durante ${days} días.`,
+        energy: (checks: number, days: number) =>
+          `Venís declarando energía baja en ${checks} chequeos seguidos durante ${days} días.`,
+        suggestion:
+          'Podés revisar tu descanso y tu carga de entrenamiento. Si se mantiene, puede ayudar consultarlo con un profesional de la salud.',
+        dismiss: 'Entendido, ocultar',
+        dismissed: 'Nota oculta. Volverá a aparecer solo con una señal nueva.',
+      },
+      noSignal: 'Sin señales persistentes en tus chequeos.',
+    },
+  },
+  // Spec 033: detección de estancamiento. Observación neutral: sin diagnóstico, sin culpar y sin lenguaje causal.
+  stagnation: {
+    title: 'Progreso reciente',
+    intro:
+      'Ejercicios en los que las últimas sesiones no mejoraron con claridad. Es una observación para revisar, no un diagnóstico: el criterio es nuestro (no hay una definición científica) y se explica en cada caso.',
+    back: 'Volver al entrenamiento',
+    seePage: 'Progreso reciente y descargas',
+    loadError: 'No pudimos cargar el progreso reciente.',
+    offline: 'No hay conexión. No pudimos cargar el progreso reciente.',
+    none: 'No hay ejercicios con sesiones seguidas sin progreso.',
+    noneBody: 'Con los criterios de abajo, ningún ejercicio aparece sin progreso reciente.',
+    criteriaTitle: 'Cómo se decide',
+    criteria: (sessions: number, weeks: number, window: number, level: string) =>
+      `Con tu nivel (${level}) se miran las últimas ${sessions} sesiones realizadas de cada ejercicio, que abarquen al menos ${weeks} semanas dentro de las últimas ${window}, sin contar descargas ni pausas. Se comparan con la mediana de tus mejores sesiones anteriores.`,
+    clear:
+      'Cuenta como mejora clara: un incremento de carga, una repetición más en la serie principal, 5 % más de volumen, o el mismo rendimiento con un punto menos de esfuerzo (RPE). Cambios menores son parte de la variación normal.',
+    levelNote: 'No elegiste tu nivel de experiencia: usamos el intermedio.',
+    levels: { beginner: 'principiante', intermediate: 'intermedio', advanced: 'avanzado' },
+    status: {
+      stagnant: 'Posible estancamiento',
+      progressing: 'Hay progreso reciente',
+      effort_improving: 'Mismo rendimiento con menos esfuerzo',
+      insufficient: 'Sin información suficiente',
+    },
+    summary: (sessions: number, from: string, to: string) =>
+      `${sessions} sesiones entre el ${from} y el ${to} sin una mejora clara.`,
+    compared: (baseline: string, best: string) =>
+      `Referencia anterior: ${baseline}. Mejor sesión del tramo: ${best}.`,
+    improved: {
+      weight: 'Subiste la carga en la última tanda.',
+      reps: 'Hiciste una repetición más en la serie principal.',
+      volume: 'El volumen subió 5 % o más.',
+      duration: 'La duración subió 5 % o más.',
+      distance: 'La distancia subió 5 % o más.',
+    },
+    effortImproving:
+      'El peso y las repeticiones se mantuvieron con al menos un punto menos de esfuerzo: eso cuenta como mejora y no se marca estancamiento.',
+    reasons: {
+      few_sessions: 'Todavía no hay suficientes sesiones recientes para comparar.',
+      short_span: 'Las sesiones están muy juntas en el tiempo para sacar una conclusión.',
+      no_baseline: 'Falta historial anterior con qué comparar.',
+    },
+    dismiss: 'Descartar este aviso',
+    dismissed: 'Aviso descartado. Volverá a aparecer solo si pasan 3 sesiones más sin mejora.',
+    dismissError: 'No pudimos descartar el aviso. Probá de nuevo.',
+    seeExercise: 'Ver la evolución',
+    factors: {
+      title: 'También se observa',
+      note: 'Son coincidencias en el mismo período, no explicaciones: no sabemos si influyeron.',
+      missingTitle: 'Sin datos suficientes para mirar',
+      missingNames: {
+        sleep: 'sueño',
+        volume: 'volumen semanal',
+        effort: 'esfuerzo',
+        frequency: 'frecuencia',
+      },
+      sleep: (
+        direction: 'lower' | 'higher',
+        current: string,
+        previous: string,
+        days: number,
+        count: number,
+      ) =>
+        `${direction === 'lower' ? 'Menor' : 'Mayor'} sueño promedio (${current} frente a ${previous} en las 4 semanas anteriores), en ${days} días con ${count} registros.`,
+      effort: (direction: 'lower' | 'higher', current: string, previous: string, count: number) =>
+        `${direction === 'lower' ? 'Menor' : 'Mayor'} esfuerzo promedio por serie (RPE ${current} frente a ${previous}), en ${count} sesiones con esfuerzo cargado.`,
+      frequency: (direction: 'lower' | 'higher', current: string, previous: string, days: number) =>
+        `${direction === 'lower' ? 'Menos' : 'Más'} veces por semana con este ejercicio (${current} frente a ${previous}), durante ${days} días.`,
+      volume: (direction: 'lower' | 'higher', current: string, previous: string, weeks: number) =>
+        `${direction === 'lower' ? 'Menor' : 'Mayor'} volumen semanal del grupo principal (${current} frente a ${previous} series ponderadas), en ${weeks} semanas.`,
+    },
+    periods: {
+      title: 'Descargas y pausas',
+      intro:
+        'Marcá una semana de descarga, vacaciones o una pausa para que no cuente como estancamiento. Las sesiones dentro de un período marcado se dejan fuera.',
+      kind: 'Tipo',
+      kinds: { deload: 'Descarga', pause: 'Pausa' },
+      start: 'Desde',
+      end: 'Hasta',
+      note: 'Nota (opcional)',
+      add: 'Marcar período',
+      saved: 'Período marcado.',
+      remove: 'Quitar',
+      removeLabel: (kind: string, from: string, to: string) =>
+        `Quitar ${kind} del ${from} al ${to}`,
+      removed: 'Período quitado.',
+      empty: 'No marcaste ningún período.',
+      range: (from: string, to: string) => `Del ${from} al ${to}`,
+      errors: {
+        generic: 'No pudimos guardar el período. Revisá los datos.',
+        range_inverted: 'La fecha final no puede ser anterior a la inicial.',
+        too_long: 'Un período dura hasta 90 días y la nota hasta 200 caracteres.',
+        overlap: 'Ya marcaste un período del mismo tipo que se superpone.',
+        required: 'Completá las fechas.',
+        invalid_kind: 'Elegí un tipo.',
+      },
+    },
+    card: {
+      title: 'Progreso reciente',
+      explain: 'Cómo se decide',
+    },
+  },
+  // Spec 032: récords personales. Sobrio: informa el dato, sin comparaciones con otras personas ni presión por superarlo.
+  records: {
+    title: 'Tus récords',
+    intro:
+      'Los mejores valores que registraste en este ejercicio. Se calculan con tus sesiones realizadas: si corregís o eliminás un registro, se recalculan.',
+    loadError: 'No pudimos cargar los récords.',
+    offline: 'No hay conexión. No pudimos cargar los récords.',
+    empty: 'Todavía no hay récords',
+    emptyBody:
+      'Cuando registres este ejercicio en una sesión realizada, vas a ver tus mejores valores acá.',
+    onlyBaseline: 'Es tu primer registro: queda como punto de partida.',
+    types: {
+      max_weight: 'Mayor peso',
+      reps_at_weight: 'Más repeticiones con el mismo peso',
+      best_set_volume: 'Mejor volumen de una serie',
+      best_session_volume: 'Mejor volumen de una sesión',
+      best_e1rm: '1RM estimado',
+      best_in_range: 'Mayor peso por rango de repeticiones',
+      best_duration: 'Mayor duración',
+      best_distance: 'Mayor distancia',
+    },
+    value: {
+      weightReps: (weight: string, reps: number) => `${weight} kg × ${reps}`,
+      repsAtWeight: (reps: number, weight: string | null) =>
+        weight === null ? `${reps} repeticiones` : `${reps} repeticiones con ${weight} kg`,
+      volume: (value: string) => `${value} kg`,
+      range: (range: string, weight: string, reps: number) =>
+        `${range.replace('-', ' a ')} repeticiones: ${weight} kg × ${reps}`,
+    },
+    e1rm: {
+      estimate: (value: string, margin: string) => `≈ ${value} kg (estimación, ±${margin})`,
+      method:
+        'Método: fórmula de Epley, peso × (1 + repeticiones ÷ 30). Solo se calcula con series de 1 a 10 repeticiones y es más confiable hasta 6. Es una estimación, no una medición.',
+      deadlift: 'En peso muerto estas fórmulas suelen subestimar el 1RM.',
+      significant: 'Mejora de 8 % o más sobre la estimación anterior.',
+    },
+    on: (date: string) => `el ${date}`,
+    session: 'Ver la sesión',
+    baseline: 'Punto de partida',
+    effort: (text: string) => `Esfuerzo: ${text}`,
+    banner: {
+      title: 'Nuevo registro',
+      region: 'Récords de esta sesión',
+      item: (exercise: string, text: string) => `${exercise}: ${text}`,
+      baselineTitle: 'Primer registro',
+      baselineItem: (exercise: string) => `${exercise}: queda como punto de partida.`,
+    },
+  },
+  // Spec 031: volumen por grupo muscular. Informa el dato y sugiere revisarlo; nunca fija una cantidad «necesaria».
+  volume: {
+    title: 'Volumen por grupo muscular',
+    intro:
+      'Cuántas series registraste por grupo muscular en cada semana. Solo cuentan las sesiones realizadas.',
+    back: 'Volver al entrenamiento',
+    seeVolume: 'Volumen por músculo',
+    weekLabel: 'Semana',
+    weekOption: (from: string, to: string, inProgress: boolean) =>
+      `Del ${from} al ${to}${inProgress ? ' (en curso)' : ''}`,
+    inProgress:
+      'Semana en curso: todavía le faltan días, así que no se compara como una semana cerrada.',
+    loadError: 'No pudimos cargar el volumen.',
+    offline: 'No hay conexión. No pudimos cargar el volumen.',
+    empty: 'Todavía no hay sesiones realizadas',
+    emptyBody:
+      'Cuando registres sesiones como realizadas, vas a ver cuántas series recibió cada grupo muscular.',
+    noData: 'Sin datos: no hubo sesiones realizadas esta semana.',
+    rule: 'Una serie cuenta como directa para los músculos principales del ejercicio y como indirecta para los secundarios. Si un ejercicio tiene dos músculos principales, la serie cuenta como directa para cada uno. Las series indirectas suman la mitad al total ponderado.',
+    warmupNote:
+      'Todas las series registradas cuentan, incluidas las de calentamiento, porque no hay una marca para distinguirlas. Las series con un esfuerzo cargado muy liviano (más de 5 repeticiones en reserva, es decir menos de RPE 5) no se cuentan.',
+    lightNote: (count: number) =>
+      `${count} ${count === 1 ? 'serie liviana no se contó' : 'series livianas no se contaron'} (esfuerzo cargado de RIR mayor que 5).`,
+    withoutMuscle: (count: number) =>
+      `${count} ${count === 1 ? 'serie' : 'series'} sin grupo: el ejercicio no tiene músculos cargados. Completalos desde el ejercicio.`,
+    fullBody: (count: number) =>
+      `${count} ${count === 1 ? 'serie' : 'series'} de ejercicios de cuerpo completo, que no suman a ningún grupo.`,
+    guide:
+      'Referencia habitual: entre 10 y 20 series ponderadas por músculo y semana. Es orientativa, no un objetivo: depende de tu experiencia, tu recuperación y lo que buscás.',
+    groups: {
+      chest: 'Pecho',
+      back: 'Espalda',
+      shoulders: 'Hombros',
+      biceps: 'Bíceps',
+      triceps: 'Tríceps',
+      forearms: 'Antebrazos',
+      quadriceps: 'Cuádriceps',
+      hamstrings: 'Isquiotibiales',
+      glutes: 'Glúteos',
+      calves: 'Pantorrillas',
+      hips: 'Aductores y abductores',
+      abdominals: 'Abdominales',
+      neck: 'Cuello',
+    },
+    row: {
+      weighted: (value: string) => `${value} series ponderadas`,
+      direct: (count: number) => `${count} directas`,
+      indirect: (count: number) => `${count} indirectas`,
+      frequency: (days: number, directDays: number) =>
+        `${days} ${days === 1 ? 'día' : 'días'} (${directDays} con series directas)`,
+      perSession: (value: string) => `${value} series directas por sesión`,
+      noSessionSets: 'Sin series directas',
+      zero: '0 series esta semana',
+      chart: 'Ver semanas',
+      chartOpen: 'Viendo semanas',
+    },
+    bands: {
+      none: 'Sin series este grupo esta semana.',
+      veryLow: 'Muy pocas series: menos de 4 ponderadas. Revisá si es lo que querías.',
+      low: 'Por debajo de la referencia habitual. Revisá si coincide con tu objetivo.',
+      guide: 'Dentro de la referencia habitual.',
+      high: 'Por encima de la referencia habitual. Revisá si es sostenible y si tu rendimiento progresa.',
+    },
+    sessionWarning:
+      'Muchas series directas del grupo en una sola sesión (más de 12). Revisá si podés repartirlas.',
+    compare: {
+      title: 'Contra tus semanas anteriores',
+      insufficient:
+        'Sin información suficiente para comparar: hacen falta al menos 3 semanas cerradas con sesiones entre las últimas 4.',
+      basis: (weeks: number) => `Promedio de las últimas ${weeks} semanas cerradas con sesiones.`,
+      up: (percent: string, average: string) =>
+        `${percent} por encima de tu promedio (${average} series).`,
+      down: (percent: string, average: string) =>
+        `${percent} por debajo de tu promedio (${average} series).`,
+      similar: (average: string) => `Parecido a tu promedio (${average} series).`,
+      noBase: 'Sin series en las semanas anteriores para comparar.',
+      suggestion: 'Revisalo con tu objetivo y con cómo te va en los ejercicios.',
+    },
+    chart: {
+      title: (group: string) => `${group}: series ponderadas por semana`,
+      label: 'Series ponderadas por semana',
+      week: (from: string, to: string) => `Semana del ${from} al ${to}`,
+      current: ' (en curso)',
+      noSessions: 'Sin sesiones realizadas',
+      sets: (value: string) => `${value} series`,
+    },
+  },
   // Spec 011 (privacidad y ciclo de vida). Lenguaje claro y neutral; sin presión para quedarse (Principio IV).
   privacy: {
     navLink: 'Tus datos',
@@ -1784,6 +2528,31 @@ export const es = {
       protein_g: 'Proteínas',
       carbs_g: 'Carbohidratos',
       fat_g: 'Grasas',
+      fiber_g: 'Fibra',
+      sodium_mg: 'Sodio',
+    },
+    macroProgress: {
+      title: 'Macros del día',
+      consumed: (value: string) => `Consumido: ${value}`,
+      ofGoal: (value: string, goal: string) => `${value} / ${goal}`,
+      range: (from: string, to: string) => `${from} a ${to}`,
+      upTo: (value: string) => `hasta ${value}`,
+      from: (value: string) => `desde ${value}`,
+      over: (difference: string) =>
+        `${difference} por encima del objetivo de hoy. Es un dato, no un problema.`,
+      noGoal: 'Sin objetivo de macros definido: se muestra solo lo consumido.',
+      partial: 'Hay ítems sin este dato: el total puede ser mayor.',
+    },
+    estimateScale: {
+      title: 'Ajustar la cantidad de la estimación',
+      hint: 'Multiplica la estimación original (no se vuelve a consultar a la IA). Por ejemplo, 0,5 si comiste la mitad.',
+      label: 'Cuánto comiste respecto de lo estimado',
+      apply: 'Aplicar',
+      reset: 'Volver a la estimación original',
+      original: 'Estimación original',
+      invalid: 'Escribe un número entre 0,1 y 10.',
+      applied: 'Cantidad ajustada',
+      failed: 'No pudimos ajustar la cantidad.',
     },
     day: {
       today: 'Hoy',

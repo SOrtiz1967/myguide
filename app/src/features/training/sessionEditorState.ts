@@ -1,6 +1,7 @@
 import type { MeasurementType } from '../exercises/exerciseLists'
 import type { SessionExercise, SessionSet } from './api'
 import { MAX_EXERCISES, MAX_SETS } from './limits'
+import { effortInput } from './effortScale'
 import { durationInput, numberInput } from './trainingText'
 import {
   emptySetInput,
@@ -98,7 +99,11 @@ export function editorReducer(state: SessionDraft, action: EditorAction): Sessio
       return updateExercise(state, action.exerciseId, (e) => {
         if (e.sets.length >= MAX_SETS) return e
         const last = e.sets[e.sets.length - 1]
-        return { ...e, sets: [...e.sets, last ? { ...last } : emptySetInput()] }
+        // Los valores se copian; el esfuerzo y la nota no: son lo que se sintió en esa serie, no un dato a repetir.
+        return {
+          ...e,
+          sets: [...e.sets, last ? { ...last, effort: '', note: '' } : emptySetInput()],
+        }
       })
     case 'removeSet':
       return updateExercise(state, action.exerciseId, (e) => ({
@@ -131,13 +136,16 @@ export function editorReducer(state: SessionDraft, action: EditorAction): Sessio
 // --- Del servidor al formulario -------------------------------------------------------------------------------------
 
 export function setInputFromValues(
-  set: Pick<SessionSet, 'reps' | 'weight_kg' | 'duration_s' | 'distance_km'>,
+  set: Pick<SessionSet, 'reps' | 'weight_kg' | 'duration_s' | 'distance_km'> &
+    Partial<Pick<SessionSet, 'effort_rpe' | 'note'>>,
 ): SetInput {
   return {
     reps: numberInput(set.reps),
     weight_kg: numberInput(set.weight_kg),
     duration: durationInput(set.duration_s),
     distance_km: numberInput(set.distance_km),
+    effort: effortInput(set.effort_rpe),
+    note: set.note ?? '',
   }
 }
 
