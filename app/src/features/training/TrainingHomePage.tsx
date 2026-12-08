@@ -104,6 +104,9 @@ export function TrainingHomePage() {
             <Link to="/entrenamiento/resumen" className="btn-secondary">
               {es.trainingProgress.seeSummary}
             </Link>
+            <Link to="/entrenamiento/adherencia" className="btn-secondary">
+              {es.adherence.seePage}
+            </Link>
             <Link to="/entrenamiento/recuperacion" className="btn-secondary">
               {es.recovery.page.seePage}
             </Link>

@@ -50,3 +50,12 @@ Fuente: `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas
 - Corte «≥80 %» sin fuente primaria: convención de diseño opcional. Asistencia en intervenciones de fuerza mayoritariamente >60 % (Van Roie 2025, calidad baja); 85 % agrupada en sarcopenia.
 - Meta mínima citable: ≥2 días de fuerza/semana (OMS 2020).
 - Cancelaciones como evento neutro y reprogramable: decisión de producto coherente con teoría (efecto de violación de la abstinencia; Teixeira 2012), sin ensayos de rachas. Sin racha que reinicie a cero; sin rankings competitivos por defecto.
+
+
+## Decisiones al implementar (2026-12-08)
+
+- Las canceladas **salen del total** (valores definidos); el texto original las contaba como no realizadas.
+- Realizado = sesiones completadas con plan de la semana, sin emparejar día por día: hacer la rutina del lunes el martes cumple igual.
+- Solo las pausas (`training_periods.kind = 'pause'`) se excluyen; una descarga se entrena y cuenta.
+- La primera versión del plan rige desde la fecha de la migración: las semanas anteriores muestran «sin plan semanal registrado».
+- La prueba de componentes (T008) se omitió para acelerar: el cálculo tiene pruebas unitarias y la pantalla, e2e.
