@@ -1,3 +1,4 @@
+import { RoutineAnalysisCard } from './analysis/AnalysisCard'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
@@ -137,6 +138,8 @@ function RoutineView({ routine }: { routine: Routine }) {
           <ItemCard key={item.id} item={item} />
         ))}
       </section>
+
+      <RoutineAnalysisCard routine={routine} />
 
       {remove.open ? (
         <ConfirmDialog

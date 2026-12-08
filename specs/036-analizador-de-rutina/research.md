@@ -51,3 +51,10 @@ Fuente: `Documentacion/investigacion/umbrales-cientificos.md` (rama `docs-nuevas
 - Equilibrio push/pull y duración máxima de sesión: sin evidencia primaria hallada; heurísticas.
 - Descanso entre series: ventaja pequeña >60 s y nula más allá de 90 s con IC que incluyen cero (Singer 2024); 3 min > 1 min en entrenados (Schoenfeld 2016).
 - No penalizar frecuencia 1 vez/semana por músculo si el volumen es adecuado (Schoenfeld 2019).
+
+
+## Alcance implementado (2026-12-08)
+
+- Análisis en el cliente: por rutina (detalle de la rutina) y de la semana planificada (lista de rutinas). Duración con 40 s por serie, 120/75 s de descanso, 5 min de calentamiento y ±20 %.
+- Ocultar observaciones se guarda en el navegador (la huella es el texto, que cambia si cambian los datos). No se creó `routine_observation_dismissals` ni `dismiss_observation`.
+- Sin prueba de componentes: cálculo con pruebas unitarias y pantallas con e2e.
