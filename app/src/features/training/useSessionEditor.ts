@@ -26,6 +26,9 @@ const setSchema = z.object({
   weight_kg: z.string(),
   duration: z.string(),
   distance_km: z.string(),
+  // Los borradores guardados antes de la spec 029 no traen esfuerzo ni nota.
+  effort: z.string().default(''),
+  note: z.string().default(''),
 })
 
 const exerciseSchema = z.object({

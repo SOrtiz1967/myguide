@@ -15,6 +15,7 @@ import { deleteEntry, updateEntry, type MealEntry } from './api'
 import { entryQuantityText } from './entryText'
 import { manualEntryChanges } from './entryChanges'
 import { EntryEditor } from './EntryEditor'
+import { EstimateScalePanel } from './EstimateScalePanel'
 import { formatDay, mealLabel } from './meals'
 import { ManualEntryForm } from './ManualEntryForm'
 import { SaveAsFoodPanel } from './SaveAsFoodPanel'
@@ -140,9 +141,13 @@ function Detail({ entry }: { entry: MealEntry }) {
 
       <Values entry={entry} />
 
+      {entry.origin === 'estimated' && entry.original_estimate ? (
+        <EstimateScalePanel entry={entry} onApplied={() => setSaved(true)} />
+      ) : null}
+
       {manual ? (
         <ManualEntryForm
-          key={entry.id}
+          key={`${entry.id}-${entry.energy_kcal}-${entry.protein_g}-${entry.carbs_g}-${entry.fat_g}-${entry.quantity_text}`}
           userId={userId}
           date={entry.log_date}
           meal={entry.meal}
