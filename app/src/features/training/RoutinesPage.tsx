@@ -1,3 +1,4 @@
+import { WeekAnalysisCard } from './analysis/AnalysisCard'
 import { Link, useLocation } from 'react-router'
 import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
@@ -48,6 +49,7 @@ export function RoutinesPage() {
           ))}
         </ul>
       ) : null}
+      <WeekAnalysisCard />
     </div>
   )
 }

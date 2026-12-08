@@ -5,6 +5,8 @@ import { SuccessMessage } from '../../components/SuccessMessage'
 import { es } from '../../copy/es'
 import { isNetworkError } from '../../lib/errors'
 import { GoalSummary } from '../goals/GoalSummary'
+import { useMacroGoal } from '../goals/useMacroGoal'
+import { MacroProgress } from './MacroProgress'
 import { MealPhoto } from './MealPhoto'
 import { addDays, formatDay, formatDayShort, isDateInRange, MEALS, parseDate } from './meals'
 import { ClosingDayNotice } from './ClosingDayNotice'
@@ -44,6 +46,7 @@ function Day({ date, today }: { date: string; today: string }) {
   const status = useDayStatus().data
   const closing = status?.closing && status.proposed_date === date ? status : null
   const photos = usePhotos(date).data
+  const macroGoal = useMacroGoal(date)
   const previous = addDays(date, -1)
   const next = addDays(date, 1)
   const canGoNext = isDateInRange(next, today)
@@ -77,6 +80,9 @@ function Day({ date, today }: { date: string; today: string }) {
               {es.meals.day.today}
             </Link>
           ) : null}
+          <Link to="/plan-comidas" className={linkClass}>
+            {es.mealPlan.seePage}
+          </Link>
           <label className="flex min-h-11 items-center gap-2">
             <span>{es.meals.day.pickDate}</span>
             <input
@@ -119,6 +125,9 @@ function Day({ date, today }: { date: string; today: string }) {
               <TotalsList totals={dayTotal} />
             </section>
           )}
+          {entries.length > 0 && macroGoal ? (
+            <MacroProgress totals={dayTotal} goal={macroGoal} />
+          ) : null}
           {MEALS.map((meal) => (
             <MealSection
               key={meal}

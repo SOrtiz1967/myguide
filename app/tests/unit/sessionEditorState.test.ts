@@ -273,3 +273,95 @@ describe('cambios sin guardar', () => {
     expect(e.sets).toEqual([emptySetInput()])
   })
 })
+
+// Spec 029: esfuerzo y nota por serie en el editor.
+describe('esfuerzo por serie', () => {
+  function withSet() {
+    let state = editorReducer(emptyDraft(), { type: 'addExercise', exercise: press })
+    state = editorReducer(state, {
+      type: 'editSet',
+      exerciseId: 'x1',
+      index: 0,
+      field: 'reps',
+      value: '8',
+    })
+    state = editorReducer(state, {
+      type: 'editSet',
+      exerciseId: 'x1',
+      index: 0,
+      field: 'effort',
+      value: '8',
+    })
+    return editorReducer(state, {
+      type: 'editSet',
+      exerciseId: 'x1',
+      index: 0,
+      field: 'note',
+      value: 'fácil',
+    })
+  }
+
+  it('el payload lleva el esfuerzo y la nota solo cuando se indicaron', () => {
+    const result = buildSessionPayload(withSet())
+    expect(result.ok).toBe(true)
+    if (result.ok)
+      expect(result.payload.exercises[0]!.sets).toEqual([{ reps: 8, effort_rpe: 8, note: 'fácil' }])
+    const plain = emptyDraft()
+    const state = editorReducer(plain, { type: 'addExercise', exercise: press })
+    const edited = editorReducer(state, {
+      type: 'editSet',
+      exerciseId: 'x1',
+      index: 0,
+      field: 'reps',
+      value: '5',
+    })
+    const built = buildSessionPayload(edited)
+    if (built.ok) expect(built.payload.exercises[0]!.sets).toEqual([{ reps: 5 }])
+  })
+
+  it('copiar la serie anterior copia los valores pero no el esfuerzo ni la nota', () => {
+    const state = editorReducer(withSet(), { type: 'copyPreviousSet', exerciseId: 'x1' })
+    expect(state.exercises[0]!.sets[1]).toEqual({ ...emptySetInput(), reps: '8' })
+  })
+
+  it('al reabrir una sesión se recupera lo guardado, y las series viejas quedan sin esfuerzo', () => {
+    const exercise: SessionExercise = {
+      id: 'x1',
+      position: 1,
+      exercise_id: 'e1',
+      exercise_name: 'Press',
+      measurement_type: 'reps_weight',
+      plan_item_id: null,
+      is_substitute: false,
+      effort: null,
+      note: null,
+      session_sets: [
+        {
+          id: 's1',
+          position: 1,
+          reps: 8,
+          weight_kg: 60,
+          duration_s: null,
+          distance_km: null,
+          effort_rpe: 8.5,
+          note: 'ok',
+        },
+        { id: 's2', position: 2, reps: 8, weight_kg: 60, duration_s: null, distance_km: null },
+      ],
+    }
+    const draft = draftFromSession({ note: null, session_exercises: [exercise] })
+    expect(draft.exercises[0]!.sets[0]).toMatchObject({ effort: '8.5', note: 'ok' })
+    expect(draft.exercises[0]!.sets[1]).toMatchObject({ effort: '', note: '' })
+  })
+
+  it('un esfuerzo inválido en el borrador bloquea el guardado en vez de corregirse en silencio', () => {
+    const state = editorReducer(withSet(), {
+      type: 'editSet',
+      exerciseId: 'x1',
+      index: 0,
+      field: 'effort',
+      value: '12',
+    })
+    expect(buildSessionPayload(state).ok).toBe(false)
+  })
+})

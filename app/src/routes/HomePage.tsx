@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { EmptyState } from '../components/EmptyState'
 import { PageHeader } from '../components/PageHeader'
 import { es } from '../copy/es'
@@ -65,6 +65,11 @@ export function HomePage() {
           />
           <DayPanel date={day} today={today} />
           <LastRecords />
+          <div className="flex flex-wrap gap-3">
+            <Link to="/recomendaciones" className="btn-secondary">
+              {es.recommendations.seePage}
+            </Link>
+          </div>
         </div>
       ) : (
         <p role="alert" className="notice-error p-3">

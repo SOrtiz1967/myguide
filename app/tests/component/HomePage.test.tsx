@@ -8,6 +8,9 @@ import { es } from '../../src/copy/es'
 import { fetchProfile, type Profile } from '../../src/features/profile/api'
 import { HomePage } from '../../src/routes/HomePage'
 
+// El objetivo de macros viene de la cuenta (spec 027); estas pruebas no lo necesitan.
+vi.mock('../../src/features/goals/useMacroGoal', () => ({ useMacroGoal: () => null }))
+
 vi.mock('../../src/features/profile/api', () => ({ fetchProfile: vi.fn(), updateProfile: vi.fn() }))
 
 const mockedFetch = vi.mocked(fetchProfile)
