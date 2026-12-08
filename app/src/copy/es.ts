@@ -1995,6 +1995,34 @@ export const es = {
     tablePeriod: 'Tramo',
     tableCount: 'Sesiones realizadas',
   },
+  // Spec 036: analizador de rutina. Observaciones neutrales con el dato que las originó; nunca cambia la rutina.
+  analysis: {
+    title: 'Análisis de la rutina',
+    weekTitle: 'Análisis de tu semana planificada',
+    loadError: 'No pudimos analizar la rutina.',
+    duration: (from: number, to: number) => `Duración estimada: entre ${from} y ${to} minutos`,
+    durationMethod:
+      'Cálculo: cada serie dura 40 segundos más el descanso (120 s en ejercicios que usan varios músculos, 75 s en los de un músculo), más 5 minutos de entrada en calor, con ±20 %. Son supuestos: tu rutina no guarda descansos.',
+    groupLine: (group: string, weighted: string, direct: number, indirect: number) =>
+      `${group}: ${weighted} series ponderadas (${direct} directas, ${indirect} indirectas)`,
+    frequency: (days: number) => ` · ${days} ${days === 1 ? 'día' : 'días'}`,
+    rule: 'Se cuenta igual que en Volumen: las series indirectas suman la mitad.',
+    none: 'Con los criterios de este análisis no hay observaciones. No significa que sea la única forma correcta.',
+    observations: 'Observaciones para revisar',
+    uneven: (more: string, moreSets: string, less: string, lessSets: string) =>
+      `${more} recibe más del doble de series que ${less} (${moreSets} frente a ${lessSets}). Si no es lo que buscás, podés repartirlas distinto.`,
+    priority: (group: string, sets: string) =>
+      `${group} está entre tus prioridades y suma ${sets} series ponderadas en la semana (la referencia habitual empieza en 10). Podés revisarlo.`,
+    consecutive: (group: string, days: string) =>
+      `${group} aparece en días seguidos (${days}). Si te cuesta recuperarte, podés separarlos.`,
+    tooLong: (minutes: number, available: number) =>
+      `La rutina rondaría ${minutes} minutos o más y declaraste ${available} disponibles.`,
+    repeated: (name: string) => `${name} está más de una vez en la rutina. Puede ser a propósito.`,
+    ungrouped: (names: string) => `Sin músculos cargados (no se cuentan): ${names}.`,
+    hide: 'Ocultar',
+    hideLabel: (text: string) => `Ocultar: ${text}`,
+    days: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'],
+  },
   // Spec 028: plan de comidas. Es una propuesta editable: no es una dieta médica ni compensa nada del día anterior.
   mealPlan: {
     title: 'Plan de comidas',
