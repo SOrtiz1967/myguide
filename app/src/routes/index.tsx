@@ -15,6 +15,7 @@ import { TrendsPage } from '../features/trends/TrendsPage'
 import { ActivitySummaryPage } from '../features/training/progress/ActivitySummaryPage'
 import { MealPlanPage } from '../features/meal-plan/MealPlanPage'
 import { RecommendationsPage } from '../features/recommendations/RecommendationsPage'
+import { ProgressDashboardPage } from '../features/progress-dashboard/ProgressDashboardPage'
 import { VolumePage } from '../features/training/volume/VolumePage'
 import { StagnationPage } from '../features/training/stagnation/StagnationPage'
 import { RecoveryPage } from '../features/training/recovery/RecoveryPage'
@@ -73,6 +74,7 @@ export const routes: RouteObject[] = [
             element: <RequireOnboarding />,
             children: [
               { path: '/plan', element: <PlanPage /> },
+              { path: '/progreso', element: <ProgressDashboardPage /> },
               { path: '/recomendaciones', element: <RecommendationsPage /> },
               { path: '/plan-comidas', element: <MealPlanPage /> },
               { path: '/', element: <HomePage /> },

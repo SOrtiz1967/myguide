@@ -66,6 +66,9 @@ export function HomePage() {
           <DayPanel date={day} today={today} />
           <LastRecords />
           <div className="flex flex-wrap gap-3">
+            <Link to="/progreso" className="btn-secondary">
+              {es.progressDashboard.seePage}
+            </Link>
             <Link to="/recomendaciones" className="btn-secondary">
               {es.recommendations.seePage}
             </Link>
